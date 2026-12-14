@@ -1,73 +1,92 @@
 <!doctype html>
-<html lang="en">
+
+<html lang="en-GB">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>
-      Ecommerce Developer for Small Brands | High-Converting Online Stores
+      Freelance Shopify &amp; Ecommerce Developer UK | Hamza Mohammed
     </title>
-
     <meta
+      content="UK-based freelance Shopify and ecommerce developer helping businesses and agencies with custom development, Stripe payments, API integrations and ongoing support."
       name="description"
-      content="I help small brands and solo founders build high-converting ecommerce stores that turn visitors into customers. Custom Shopify and headless ecommerce solutions focused on sales, speed and scalability."
     />
-    <meta
-      name="keywords"
-      content="ecommerce developer for small brands, shopify developer uk, ecommerce website for small business, online store developer, conversion focused ecommerce, freelance ecommerce developer"
-    />
-    <meta name="author" content="Hamza Mohammed" />
-    <link rel="canonical" href="https://hamzamohammed.com/" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://hamzamohammed.com/" />
+    <meta content="Hamza Mohammed" name="author" />
+    <link href="https://hamzamohammed.com/" rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta content="https://hamzamohammed.com/" property="og:url" />
     <meta
+      content="Freelance Shopify &amp; Ecommerce Developer UK | Hamza Mohammed"
       property="og:title"
-      content="Ecommerce Developer Helping Small Brands Increase Sales"
     />
     <meta
+      content="UK-based freelance Shopify and ecommerce developer helping businesses and agencies with custom development, Stripe payments, API integrations and ongoing support."
       property="og:description"
-      content="Custom ecommerce stores built for growth — faster checkouts, better UX and higher conversions."
     />
     <meta
+      content="https://hamzamohammed.com/assets/HamzaM.webp"
       property="og:image"
-      content="https://hamzamohammed.com/assets/HamzaM.webp"
     />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://hamzamohammed.com/" />
-    <meta name="twitter:title" content="Ecommerce Developer for Small Brands" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="https://hamzamohammed.com/" name="twitter:url" />
     <meta
+      content="Freelance Shopify &amp; Ecommerce Developer UK | Hamza Mohammed"
+      name="twitter:title"
+    />
+    <meta
+      content="UK-based freelance Shopify and ecommerce developer helping businesses and agencies with custom development, Stripe payments, API integrations and ongoing support."
       name="twitter:description"
-      content="I help small ecommerce brands turn traffic into paying customers."
     />
     <meta
-      name="twitter:image"
       content="https://hamzamohammed.com/assets/HamzaM.webp"
+      name="twitter:image"
     />
-
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Hamza Mohammed",
-        "url": "https://hamzamohammed.com",
-        "jobTitle": "Ecommerce Developer",
-        "knowsAbout": [
-          "Ecommerce Development",
-          "Shopify",
-          "Checkout Optimisation",
-          "Conversion Rate Optimisation",
-          "Stripe Payments",
-          "Order Automation"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://hamzamohammed.com/#hamza",
+            "name": "Hamza Mohammed",
+            "url": "https://hamzamohammed.com/",
+            "image": "https://hamzamohammed.com/assets/HamzaM.webp",
+            "jobTitle": "Freelance Shopify and Ecommerce Developer",
+            "knowsAbout": [
+              "Shopify development",
+              "Liquid",
+              "Ecommerce development",
+              "Stripe payments",
+              "API integrations",
+              "Business process automation",
+              "Full-stack development"
+            ],
+            "workLocation": {
+              "@type": "Place",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "London",
+                "addressCountry": "GB"
+              }
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://hamzamohammed.com/#website",
+            "url": "https://hamzamohammed.com/",
+            "name": "Hamza Mohammed",
+            "publisher": {
+              "@id": "https://hamzamohammed.com/#hamza"
+            },
+            "inLanguage": "en-GB"
+          }
         ]
       }
     </script>
-
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-
     <style>
       html {
         scroll-behavior: smooth;
@@ -147,408 +166,579 @@
         background: rgba(15, 23, 42, 0.72);
         border: 1px solid rgba(255, 255, 255, 0.08);
       }
-    </style>
 
+      section[id] {
+        scroll-margin-top: 100px;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid #a5b4fc;
+        outline-offset: 4px;
+      }
+      [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   </head>
-
   <body>
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
+      href="#main-content"
+      >Skip to content</a
+    >
     <nav
       class="fixed top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-950/90 to-gray-950/50 backdrop-blur z-50 border-b border-white/5"
     >
       <div
         class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between"
       >
-        <span class="text-xl font-bold">HamzaM</span>
-
+        <a class="text-lg sm:text-xl font-bold tracking-tight" href="/"
+          >Hamza<span class="text-indigo-400">.</span> Mohammed</a
+        >
         <ul class="hidden md:flex items-center gap-6 text-gray-300">
-          <li><a href="#projects" class="hover:text-white">Work</a></li>
-
-          <li><a href="#services" class="hover:text-white">Services</a></li>
-          <li><a href="#about" class="hover:text-white">About</a></li>
+          <li><a class="hover:text-white" href="#projects">Work</a></li>
+          <li><a class="hover:text-white" href="#services">Services</a></li>
+          <li><a class="hover:text-white" href="#agency">For agencies</a></li>
+          <li><a class="hover:text-white" href="#about">About</a></li>
           <li>
-            <a href="/blog/index.html" class="hover:text-white">Blog</a>
+            <a class="hover:text-white" href="/blog/index.html">Blog</a>
           </li>
           <li>
             <a
+              class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
               href="#contact"
-              class="bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition"
+              >Get in touch</a
             >
-              Free Store Audit
-            </a>
           </li>
         </ul>
-
         <button
-          id="menu-toggle"
-          class="md:hidden text-gray-300 hover:text-white focus:outline-none"
-          aria-label="Open menu"
+          aria-controls="nav-menu"
           aria-expanded="false"
+          aria-label="Open menu"
+          class="md:hidden text-gray-300 hover:text-white focus:outline-none"
+          id="menu-toggle"
         >
           <svg
             class="w-6 h-6"
             fill="none"
             stroke="currentColor"
-            viewBox="0 0 24 24"
+            viewbox="0 0 24 24"
           >
             <path
+              d="M4 6h16M4 12h16M4 18h16"
               stroke-linecap="round"
               stroke-linejoin="round"
               stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"
-            />
+            ></path>
           </svg>
         </button>
       </div>
-
       <div
-        id="nav-menu"
         class="hidden md:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
+        id="nav-menu"
       >
         <ul class="flex flex-col px-6 py-6 space-y-4 text-gray-300">
-          <li><a href="#projects" class="block hover:text-white">Work</a></li>
+          <li><a class="block hover:text-white" href="#projects">Work</a></li>
           <li>
-            <a href="#services" class="block hover:text-white">Services</a>
+            <a class="block hover:text-white" href="#services">Services</a>
           </li>
-          <li><a href="#about" class="block hover:text-white">About</a></li>
+          <li><a class="hover:text-white" href="#agency">For agencies</a></li>
+          <li><a class="block hover:text-white" href="#about">About</a></li>
           <li>
-            <a href="/blog/index.html" class="block hover:text-white">Blog</a>
+            <a class="block hover:text-white" href="/blog/index.html">Blog</a>
           </li>
           <li>
             <a
+              class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
               href="#contact"
-              class="inline-block bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition"
+              >Get in touch</a
             >
-              Free Store Audit
-            </a>
           </li>
         </ul>
       </div>
     </nav>
-
-    <main class="pt-20 md:pt-24">
+    <main class="pt-20 md:pt-24" id="main-content">
       <!-- HERO SECTION -->
-      <section class="relative overflow-hidden pt-20 pb-24 px-6">
+      <section
+        class="relative overflow-hidden px-6 pt-16 pb-16 md:pt-24 md:pb-24"
+      >
         <div
-          class="absolute inset-x-0 top-0 -z-10 h-full bg-cover bg-center"
-          style="
-            background-image: url(&quot;/assets/Ecommerce_stock_image.webp&quot;);
-          "
-        ></div>
-
-        <div
-          class="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/80 via-gray-950/72 to-gray-950/92"
-        ></div>
-
-        <div class="relative max-w-5xl mx-auto text-center">
-          <div class="flex items-center justify-center gap-4 mb-8 flex-wrap">
-            <span
-              class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500/15 text-indigo-200 border border-indigo-400/20 rounded-full text-sm"
+          class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-20 items-center"
+        >
+          <div class="lg:col-span-8">
+            <p
+              class="text-indigo-300 text-sm font-semibold tracking-wide uppercase mb-5"
             >
-              <i data-lucide="zap" class="w-4 h-4"></i>
-              Shopify Developer
-            </span>
-
-            <!-- <span
-              class="inline-flex items-center gap-2 px-4 py-2 bg-amber-500/15 text-amber-200 border border-amber-400/20 rounded-full text-sm"
+              Independent developer · London, UK
+            </p>
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6"
             >
-              <i data-lucide="award" class="w-4 h-4"></i>
-              Rising Talent on Upwork
-            </span> -->
-
-            <span
-              class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/15 text-emerald-200 border border-emerald-400/20 rounded-full text-sm"
-            >
-              <i data-lucide="award" class="w-4 h-4"></i>
-              Top Rated on Upwork
-            </span>
-          </div>
-
-          <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            Launch Faster.<br />
-            <span class="text-indigo-400">Convert Better.</span>
-          </h1>
-
-          <p class="text-lg md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            I help small brands and solo founders build ecommerce stores that
-            sell better — with faster storefronts, cleaner UX and less checkout
-            friction.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
-            <a
-              href="#contact"
-              class="inline-flex items-center justify-center gap-2 bg-indigo-500 hover:bg-indigo-600 px-6 py-3 rounded-lg font-bold transition"
-            >
-              Request a Free Audit
-              <i data-lucide="arrow-right" class="w-5 h-5"></i>
-            </a>
-
-            <a
-              href="#services"
-              class="bg-transparent px-6 py-3 rounded-lg font-bold transition backdrop-blur text-white border border-gray-500 hover:border-gray-300"
-            >
-              How I Help
-            </a>
-          </div>
-
-          <p class="text-sm text-gray-400 mb-10">
-            Practical feedback. No fluff. Usually delivered within 48 hours.
-          </p>
-
-          <div
-            class="flex items-center justify-center gap-4 md:gap-6 flex-wrap"
-          >
-            <div
-              class="rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2 bg-gray-900/70 border border-white/10"
-            >
-              <i
-                data-lucide="check-circle-2"
-                class="w-4 h-4 text-emerald-400"
-              ></i>
-              Top Rated on Upwork
+              Freelance Shopify &amp; ecommerce developer
+            </h1>
+            <p class="text-xl text-gray-200 max-w-2xl leading-relaxed mb-4">
+              I’m Hamza. I help established businesses and digital agencies
+              improve their existing websites, online stores and business
+              systems.
+            </p>
+            <p class="text-gray-400 max-w-2xl leading-relaxed mb-8">
+              From custom Shopify functionality and shipping rules to Stripe
+              payments and API integrations, I provide hands-on development
+              support without the overhead of a full-time hire.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 mb-8">
+              <a
+                class="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-semibold transition"
+                href="#contact"
+                >Discuss your project
+                <i
+                  aria-hidden="true"
+                  class="w-5 h-5"
+                  data-lucide="arrow-right"
+                ></i
+              ></a>
+              <a
+                class="inline-flex items-center justify-center border border-gray-600 hover:border-gray-300 px-6 py-3 rounded-lg font-semibold transition"
+                href="#projects"
+                >See my client work</a
+              >
             </div>
-
+            <p class="text-sm text-gray-400">
+              One-off projects, ongoing development and white-label agency
+              support.
+            </p>
+          </div>
+          <div class="lg:col-span-4 max-w-sm w-full mx-auto lg:ml-auto lg:mr-0">
             <div
-              class="rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2 bg-gray-900/70 border border-white/10"
+              class="rounded-2xl overflow-hidden border border-white/10 bg-gray-900/70"
             >
-              <i
-                data-lucide="check-circle-2"
-                class="w-4 h-4 text-emerald-400"
-              ></i>
-              100% Job Success
-            </div>
-
-            <div
-              class="rounded-full px-4 py-2 text-sm text-gray-200 inline-flex items-center gap-2 bg-gray-900/70 border border-white/10"
-            >
-              <i
-                data-lucide="check-circle-2"
-                class="w-4 h-4 text-emerald-400"
-              ></i>
-              10+ Projects Completed
+              <img
+                alt="Hamza Mohammed, freelance Shopify and ecommerce developer in London"
+                class="w-full aspect-[4/5] object-cover object-top"
+                fetchpriority="high"
+                src="/assets/HamzaM.webp"
+              />
+              <div class="p-5">
+                <p class="font-semibold text-lg">Hamza Mohammed</p>
+                <p class="text-gray-400 text-sm mt-1">
+                  Independent full-stack developer
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
       <!-- Values and Approach -->
       <section
-        class="max-w-6xl mx-auto px-6 -mt-8 relative z-10"
-        data-aos="fade-up"
+        aria-label="Professional credentials"
+        class="max-w-7xl mx-auto px-6"
       >
         <div
-          class="section-shell gradient-border rounded-2xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center"
+          class="section-shell rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10"
         >
-          <div>
-            <p class="text-3xl font-bold text-indigo-300 mb-1">Fast</p>
-            <p class="text-gray-300">
-              Lean builds that do not bury you in app bloat and theme clutter.
+          <div class="p-6">
+            <p
+              class="text-lg font-semibold text-indigo-300 flex items-center gap-2"
+            >
+              <i
+                aria-hidden="true"
+                class="w-5 h-5 flex-shrink-0"
+                data-lucide="award"
+              ></i
+              >Top Rated on Upwork
+            </p>
+            <p class="text-sm text-gray-400 mt-1">
+              Independent freelance development
             </p>
           </div>
-          <div>
-            <p class="text-3xl font-bold text-indigo-300 mb-1">Practical</p>
-            <p class="text-gray-300">
-              Focused on buying flow, trust, speed and day-to-day store
-              management.
+          <div class="p-6">
+            <p
+              class="text-lg font-semibold text-indigo-300 flex items-center gap-2"
+            >
+              <i
+                aria-hidden="true"
+                class="w-5 h-5 flex-shrink-0"
+                data-lucide="check-circle-2"
+              ></i
+              >Business &amp; agency experience
+            </p>
+            <p class="text-sm text-gray-400 mt-1">
+              Hands-on support for existing platforms
             </p>
           </div>
-          <div>
-            <p class="text-3xl font-bold text-indigo-300 mb-1">Built to Sell</p>
-            <p class="text-gray-300">
-              Not just something that looks polished in screenshots but
-              underperforms in reality.
+          <div class="p-6">
+            <p
+              class="text-lg font-semibold text-indigo-300 flex items-center gap-2"
+            >
+              <i
+                aria-hidden="true"
+                class="w-5 h-5 flex-shrink-0"
+                data-lucide="check-circle-2"
+              ></i
+              >Direct collaboration
+            </p>
+            <p class="text-sm text-gray-400 mt-1">
+              Work directly with the developer
             </p>
           </div>
         </div>
       </section>
-
       <!-- SERVICES -->
-      <section
-        id="services"
-        class="max-w-7xl mx-auto py-20 px-6"
-        data-aos="fade-up"
-      >
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <h2 class="text-3xl md:text-4xl font-semibold mb-4">
-            How I Help Small Ecommerce Brands
+      <section class="max-w-7xl mx-auto py-20 px-6" id="services">
+        <div class="max-w-3xl mb-10">
+          <p
+            class="text-indigo-300 text-sm uppercase tracking-wide font-semibold mb-3"
+          >
+            Services
+          </p>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Development support for your existing business
           </h2>
           <p class="text-gray-400 text-lg">
-            The goal is not more features for the sake of it. The goal is a
-            store that is easier to run and easier for customers to buy from.
+            Need a specific feature, a reliable integration or someone to
+            resolve a technical issue? I work with the systems you already use.
           </p>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-          <div class="glass-card rounded-2xl p-6">
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="glass-card rounded-2xl p-6 md:p-8 flex flex-col">
             <div
-              class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center mb-4"
+              class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center mb-5"
             >
-              <i data-lucide="zap" class="w-6 h-6"></i>
+              <i
+                aria-hidden="true"
+                class="w-6 h-6"
+                data-lucide="shopping-cart"
+              ></i>
             </div>
-            <h3 class="text-xl font-bold mb-2">Store Builds & Redesigns</h3>
-            <p class="text-gray-400">
-              Clean storefronts built to support conversion, speed and easier
-              long-term maintenance.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-2xl p-6">
-            <div
-              class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center mb-4"
-            >
-              <i data-lucide="shopping-cart" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Checkout & Conversion Fixes</h3>
-            <p class="text-gray-400">
-              Reduce hesitation, clean up friction points and improve the path
-              from product page to purchase.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-2xl p-6">
-            <div
-              class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center mb-4"
-            >
-              <i data-lucide="dollar-sign" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Payments & Automations</h3>
-            <p class="text-gray-400">
-              Stripe, PayPal, order flows, fulfilment logic and backend
-              automation where off-the-shelf setups fall short.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-2xl p-6">
-            <div
-              class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center mb-4"
-            >
-              <i data-lucide="trending-up" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Ongoing Optimisation</h3>
-            <p class="text-gray-400">
-              Small, targeted improvements that compound into a better buying
-              experience and more revenue.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- BENEFITS -->
-      <section class="max-w-7xl mx-auto py-4 px-6" data-aos="fade-up">
-        <div
-          class="rounded-3xl bg-gradient-to-r from-indigo-600 to-purple-600 px-8 py-12 md:px-14"
-        >
-          <div class="max-w-4xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-semibold text-center mb-10">
-              What You Actually Get
-            </h2>
-            <div class="grid md:grid-cols-2 gap-5 text-white">
-              <div class="flex items-start gap-3">
-                <i
-                  data-lucide="check-circle-2"
-                  class="w-5 h-5 mt-1 flex-shrink-0"
-                ></i
-                ><span>Mobile-first storefront design</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <i
-                  data-lucide="check-circle-2"
-                  class="w-5 h-5 mt-1 flex-shrink-0"
-                ></i
-                ><span>Cleaner product and checkout flows</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <i
-                  data-lucide="check-circle-2"
-                  class="w-5 h-5 mt-1 flex-shrink-0"
-                ></i
-                ><span>Speed and performance improvements</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <i
-                  data-lucide="check-circle-2"
-                  class="w-5 h-5 mt-1 flex-shrink-0"
-                ></i
-                ><span>Analytics and conversion tracking setup</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <i
-                  data-lucide="check-circle-2"
-                  class="w-5 h-5 mt-1 flex-shrink-0"
-                ></i
-                ><span>Payment, fulfilment or app integration support</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <i
-                  data-lucide="check-circle-2"
-                  class="w-5 h-5 mt-1 flex-shrink-0"
-                ></i
-                ><span>Advice grounded in real ecommerce constraints</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CASE STUDIES/PROJECTS -->
-      <section
-        id="projects"
-        class="max-w-7xl mx-auto py-16 px-6"
-        data-aos="fade-up"
-      >
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div class="lg:col-span-4">
-            <h2 class="text-3xl font-semibold mb-4">Selected Ecommerce Work</h2>
-            <p class="text-gray-400 mb-6">
-              Real ecommerce work focused on conversion, performance and
-              operational clarity. This matters more than throwing another
-              glossy template at the problem.
+            <h3 class="text-2xl font-semibold mb-3">Shopify development</h3>
+            <p class="text-gray-300 leading-relaxed mb-6">
+              Custom Liquid sections, theme changes, product filters, cart
+              improvements and shipping or delivery logic. Extend your existing
+              store without an unnecessary rebuild.
             </p>
             <a
+              class="mt-auto text-indigo-300 font-semibold hover:text-indigo-100 inline-flex gap-2 items-center"
               href="#contact"
-              class="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 px-6 py-3 rounded-lg font-bold transition"
+              >I need Shopify development
+              <i
+                aria-hidden="true"
+                class="w-4 h-4"
+                data-lucide="arrow-right"
+              ></i
+            ></a>
+          </article>
+          <article class="glass-card rounded-2xl p-6 md:p-8 flex flex-col">
+            <div
+              class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-300 flex items-center justify-center mb-5"
             >
-              Request a Free Audit
-              <i data-lucide="arrow-right" class="w-5 h-5"></i>
-            </a>
+              <i
+                aria-hidden="true"
+                class="w-6 h-6"
+                data-lucide="dollar-sign"
+              ></i>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3">
+              Stripe &amp; payment integrations
+            </h3>
+            <p class="text-gray-300 leading-relaxed mb-6">
+              Integrate Stripe Checkout, subscription billing, payment webhooks
+              or PayPal into your existing website or application.
+            </p>
+            <a
+              class="mt-auto text-indigo-300 font-semibold hover:text-indigo-100 inline-flex gap-2 items-center"
+              href="#contact"
+              >I need a payment integration
+              <i
+                aria-hidden="true"
+                class="w-4 h-4"
+                data-lucide="arrow-right"
+              ></i
+            ></a>
+          </article>
+          <article class="glass-card rounded-2xl p-6 md:p-8 flex flex-col">
+            <div
+              class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center mb-5"
+            >
+              <i aria-hidden="true" class="w-6 h-6" data-lucide="zap"></i>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3">
+              API integrations &amp; automation
+            </h3>
+            <p class="text-gray-300 leading-relaxed mb-6">
+              Connect ecommerce platforms, third-party services and internal
+              systems. Automate repetitive data and order workflows with Node.js
+              or Python.
+            </p>
+            <a
+              class="mt-auto text-indigo-300 font-semibold hover:text-indigo-100 inline-flex gap-2 items-center"
+              href="#contact"
+              >I need an integration
+              <i
+                aria-hidden="true"
+                class="w-4 h-4"
+                data-lucide="arrow-right"
+              ></i
+            ></a>
+          </article>
+          <article class="glass-card rounded-2xl p-6 md:p-8 flex flex-col">
+            <div
+              class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center mb-5"
+            >
+              <i
+                aria-hidden="true"
+                class="w-6 h-6"
+                data-lucide="trending-up"
+              ></i>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3">
+              White-label agency support
+            </h3>
+            <p class="text-gray-300 leading-relaxed mb-6">
+              Flexible, ad-hoc technical support for digital agencies and
+              ecommerce teams. Get help with complex tasks, troubleshooting and
+              development overflow.
+            </p>
+            <a
+              class="mt-auto text-indigo-300 font-semibold hover:text-indigo-100 inline-flex gap-2 items-center"
+              href="#agency"
+              >Explore agency support
+              <i
+                aria-hidden="true"
+                class="w-4 h-4"
+                data-lucide="arrow-right"
+              ></i
+            ></a>
+          </article>
+        </div>
+      </section>
+      <!-- BENEFITS -->
+      <section class="max-w-7xl mx-auto px-6 pb-12" id="agency">
+        <div
+          class="rounded-2xl border border-indigo-400/20 bg-indigo-950/50 p-7 md:p-12 grid lg:grid-cols-2 gap-8 items-center"
+        >
+          <div>
+            <p
+              class="text-indigo-300 font-semibold uppercase text-sm tracking-wide mb-3"
+            >
+              For digital agencies
+            </p>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              A freelance development partner for your agency
+            </h2>
+            <p class="text-gray-300 leading-relaxed mb-6">
+              I support ecommerce and digital agencies with client work that
+              requires additional technical expertise. Bring me in for a
+              specific task or as an extension of your existing team.
+            </p>
+            <a
+              class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-5 py-3 rounded-lg font-semibold"
+              href="#contact"
+              >Discuss agency support
+              <i
+                aria-hidden="true"
+                class="w-5 h-5"
+                data-lucide="arrow-right"
+              ></i
+            ></a>
           </div>
-
+          <ul class="space-y-4 text-gray-200">
+            <li class="flex items-start gap-3">
+              <i
+                aria-hidden="true"
+                class="w-5 h-5 mt-0.5 flex-shrink-0 text-emerald-400"
+                data-lucide="check-circle-2"
+              ></i
+              ><span>White-label Shopify and ecommerce development</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i
+                aria-hidden="true"
+                class="w-5 h-5 mt-0.5 flex-shrink-0 text-emerald-400"
+                data-lucide="check-circle-2"
+              ></i
+              ><span>Custom integrations and technical troubleshooting</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i
+                aria-hidden="true"
+                class="w-5 h-5 mt-0.5 flex-shrink-0 text-emerald-400"
+                data-lucide="check-circle-2"
+              ></i
+              ><span>Flexible hourly or project-based engagements</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i
+                aria-hidden="true"
+                class="w-5 h-5 mt-0.5 flex-shrink-0 text-emerald-400"
+                data-lucide="check-circle-2"
+              ></i
+              ><span
+                >Collaboration with your project managers and developers</span
+              >
+            </li>
+            <li class="flex items-start gap-3">
+              <i
+                aria-hidden="true"
+                class="w-5 h-5 mt-0.5 flex-shrink-0 text-emerald-400"
+                data-lucide="check-circle-2"
+              ></i
+              ><span
+                >Work within your existing staging, review and deployment
+                process</span
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- CASE STUDIES/PROJECTS -->
+      <section class="max-w-7xl mx-auto py-16 px-6" id="projects">
+        <div class="max-w-3xl mb-10">
+          <p
+            class="text-indigo-300 text-sm uppercase tracking-wide font-semibold mb-3"
+          >
+            Selected client work
+          </p>
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Real business problems, practical development
+          </h2>
+          <p class="text-gray-400 text-lg">
+            Examples of custom functionality and integrations delivered for
+            existing businesses and agency clients.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5 mb-14">
+          <article class="glass-card rounded-2xl p-6">
+            <p
+              class="text-indigo-300 text-xs font-semibold uppercase tracking-wide mb-3"
+            >
+              Shopify · Agency project
+            </p>
+            <h3 class="text-xl font-semibold mb-4">
+              Custom Shopify brand page templates
+            </h3>
+            <p class="text-sm text-gray-400 mb-3">
+              A furniture retailer needed new brand pages to match an existing
+              layout while retaining editable content.
+            </p>
+            <p class="text-gray-200 leading-relaxed">
+              Created independent Liquid templates and sections, configured
+              theme settings and tested changes in a duplicate theme.
+            </p>
+          </article>
+          <article class="glass-card rounded-2xl p-6">
+            <p
+              class="text-indigo-300 text-xs font-semibold uppercase tracking-wide mb-3"
+            >
+              Stripe · Client project
+            </p>
+            <h3 class="text-xl font-semibold mb-4">
+              Subscription payment integration
+            </h3>
+            <p class="text-sm text-gray-400 mb-3">
+              An existing business needed recurring payments integrated into its
+              website.
+            </p>
+            <p class="text-gray-200 leading-relaxed">
+              Implemented a custom Stripe subscription checkout and supported
+              the deployment process. The client returned for further Stripe
+              configuration.
+            </p>
+          </article>
+          <article class="glass-card rounded-2xl p-6">
+            <p
+              class="text-indigo-300 text-xs font-semibold uppercase tracking-wide mb-3"
+            >
+              Shopify · Agency project
+            </p>
+            <h3 class="text-xl font-semibold mb-4">
+              Delivery and shipping customisation
+            </h3>
+            <p class="text-sm text-gray-400 mb-3">
+              An ecommerce retailer required delivery and shipping functionality
+              to fit its fulfilment needs.
+            </p>
+            <p class="text-gray-200 leading-relaxed">
+              Supported delivery-slot and shipping-band configuration within its
+              existing Shopify setup.
+            </p>
+          </article>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4">
+            <h3 class="text-3xl font-semibold mb-4">More selected projects</h3>
+            <p class="text-gray-400 mb-6">
+              Explore additional examples of my development work and independent
+              projects.
+            </p>
+            <a
+              class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-bold transition"
+              href="#contact"
+              >Discuss a similar project</a
+            >
+          </div>
           <div class="relative lg:col-span-8">
             <button
-              id="prev-project"
+              aria-label="Previous project"
               class="absolute -left-4 top-1/2 -translate-y-1/2 bg-black/80 text-white p-2 rounded-full shadow-lg hover:bg-gray-700 transition z-20"
+              id="prev-project"
+              type="button"
             >
-              &#10094;
+              ❮
             </button>
-
             <div class="overflow-hidden w-full" id="projects-container">
               <div
-                id="projects-track"
                 class="flex gap-6 transition-transform duration-500 ease-in-out"
+                id="projects-track"
               ></div>
             </div>
-
             <button
-              id="next-project"
+              aria-label="Next project"
               class="absolute -right-4 top-1/2 -translate-y-1/2 bg-black/80 text-white p-2 rounded-full shadow-lg hover:bg-gray-700 transition z-20"
+              id="next-project"
+              type="button"
             >
-              &#10095;
+              ❯
             </button>
           </div>
         </div>
       </section>
-
       <!-- TESTIMONIALS -->
       <section class="max-w-7xl mx-auto py-10 px-6" data-aos="fade-up">
+        <div class="max-w-3xl mb-8">
+          <p
+            class="text-indigo-300 text-sm uppercase tracking-wide font-semibold mb-3"
+          >
+            Client feedback
+          </p>
+          <h2 class="text-3xl md:text-4xl font-bold">
+            What clients say about working with me
+          </h2>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div class="glass-card rounded-2xl p-6">
             <div class="flex gap-1 mb-4 text-yellow-400">
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
             </div>
             <p class="text-gray-300 mb-6">
               “Excellent outcome. Will work with Hamza again. Thank you Hamza!”
@@ -557,14 +747,13 @@
               Client feedback - Lewis Buttle
             </div>
           </div>
-
           <div class="glass-card rounded-2xl p-6">
             <div class="flex gap-1 mb-4 text-yellow-400">
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
             </div>
             <p class="text-gray-300 mb-6">
               “Freelancer is awesome. Went beyond to layout a solution that was
@@ -575,14 +764,13 @@
               Client feedback - Simon Petrov
             </div>
           </div>
-
           <div class="glass-card rounded-2xl p-6">
             <div class="flex gap-1 mb-4 text-yellow-400">
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
-              <i data-lucide="star" class="w-5 h-5 fill-yellow-400"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
+              <i class="w-5 h-5 fill-yellow-400" data-lucide="star"></i>
             </div>
             <p class="text-gray-300 mb-6">
               "Hamza was a true partner throughout this process. He provided
@@ -595,259 +783,411 @@
           </div>
         </div>
       </section>
-
       <!-- ABOUT ME -->
-      <section
-        id="about"
-        class="max-w-7xl mx-auto py-24 px-6"
-        data-aos="fade-up"
-      >
+      <section class="max-w-7xl mx-auto px-6 py-16 md:py-20" id="about">
         <div
-          class="section-shell p-10 rounded-2xl shadow-xl flex flex-col md:flex-row items-center gap-12"
+          class="section-shell rounded-2xl p-7 md:p-12 grid lg:grid-cols-12 gap-8"
         >
-          <div class="md:w-1/3 flex justify-center">
-            <img
-              src="assets/HamzaM.webp"
-              alt="Hamza Mohammed ecommerce developer"
-              class="w-64 h-auto md:w-72 rounded-2xl shadow-lg object-contain"
-              loading="lazy"
-            />
-          </div>
-          <div class="md:w-2/3">
-            <h2 class="text-3xl md:text-4xl font-semibold mb-6">
-              Hi, I’m Hamza
-            </h2>
-
-            <p class="text-gray-300 leading-relaxed">
-              I help small brands and solo founders build ecommerce stores that
-              are designed to convert — not just look good. My focus is on clear
-              UX, friction-free checkout, and systems that support growth from
-              day one.
-            </p>
-
-            <p class="text-gray-300 mt-4 leading-relaxed">
-              Over the past 4+ years, I’ve worked with founders who started on
-              off-the-shelf themes and quickly hit limitations around
-              performance, flexibility and conversion. I step in when a store
-              needs to move from “online presence” to a real sales engine.
-            </p>
-
-            <p class="text-gray-300 mt-4 leading-relaxed">
-              My work goes beyond just building pages. I think in terms of
-              customer journeys, product discovery, checkout flow and
-              post-purchase experience — the parts that actually drive revenue
-              for small ecommerce brands.
-            </p>
-
-            <p class="text-gray-300 mt-4 leading-relaxed">
-              If your store feels slow, hard to manage, or isn’t converting as
-              well as it should, I can help you simplify the setup and turn it
-              into a system that works for you instead of against you.
-            </p>
-
-            <a
-              href="#contact"
-              class="inline-block mt-8 bg-indigo-500 hover:bg-indigo-600 px-6 py-3 rounded-lg font-bold transition"
+          <div class="lg:col-span-4">
+            <p
+              class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-3"
             >
-              Request a Free Store Audit
-            </a>
+              About me
+            </p>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              A developer with a business background
+            </h2>
+            <a
+              class="text-indigo-300 font-semibold hover:text-white"
+              href="#contact"
+              >Work with me →</a
+            >
+          </div>
+          <div class="lg:col-span-8 text-gray-300 leading-relaxed space-y-4">
+            <p>
+              I’m Hamza Mohammed, an independent full-stack developer based in
+              London. I work with businesses and digital agencies that need
+              reliable development support across ecommerce, web applications
+              and integrations.
+            </p>
+            <p>
+              Before moving into development, I worked in real estate data and
+              technology analysis. That background shapes how I approach
+              projects: understanding the business requirement first, then
+              choosing the simplest technical solution that meets it.
+            </p>
+            <p>
+              I also run ArcadeStickLabs, my own ecommerce store, so I
+              understand the practical challenges of operating an online
+              business as well as developing one.
+            </p>
+            <p>
+              Whether you need a small fix, an integration or ongoing support,
+              you work directly with me from initial scoping through
+              implementation and handover.
+            </p>
           </div>
         </div>
       </section>
-
       <!-- TECHNOLOGIES -->
-      <section
-        id="technologies"
-        class="max-w-7xl mx-auto py-24 px-6"
-        data-aos="fade-up"
-      >
-        <div class="section-shell p-10 rounded-2xl shadow-xl">
+      <section id="technologies" class="max-w-7xl mx-auto px-6 py-12">
+        <div class="section-shell p-6 md:p-10 rounded-2xl">
           <h2 class="text-3xl md:text-4xl font-semibold mb-4 text-center">
-            Tools & Platforms I Build With
+            Platforms and technologies
           </h2>
           <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12">
-            I use proven, modern tools that keep your store fast, reliable and
-            easy to grow — without locking you into brittle setups.
+            I work with established commerce platforms as well as bespoke web
+            applications.
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div class="text-center">
-              <h3 class="text-xl font-bold mb-6">Storefront & UX</h3>
+              <h3 class="text-xl font-bold mb-6">Storefront &amp; UX</h3>
               <div class="flex justify-center flex-wrap gap-6">
                 <div class="tech-card">
-                  <img src="assets/react.svg" alt="React" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/react.svg"
+                    alt=""
+                  />
                   <span>React</span>
                 </div>
                 <div class="tech-card">
-                  <img src="assets/javascript.svg" alt="JavaScript" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/javascript.svg"
+                    alt=""
+                  />
                   <span>JavaScript</span>
                 </div>
                 <div class="tech-card">
-                  <img src="assets/tailwind.svg" alt="Tailwind CSS" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/tailwind.svg"
+                    alt=""
+                  />
                   <span>Tailwind</span>
                 </div>
               </div>
             </div>
 
             <div class="text-center">
-              <h3 class="text-xl font-bold mb-6">Commerce & Payments</h3>
+              <h3 class="text-xl font-bold mb-6">Commerce &amp; Payments</h3>
               <div class="flex justify-center flex-wrap gap-6">
                 <div class="tech-card">
-                  <img src="assets/shopify.svg" alt="Shopify" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/shopify.svg"
+                    alt=""
+                  />
                   <span>Shopify</span>
                 </div>
                 <div class="tech-card">
-                  <img src="assets/stripe.svg" alt="Stripe" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/stripe.svg"
+                    alt=""
+                  />
                   <span>Stripe</span>
                 </div>
                 <div class="tech-card">
-                  <img src="assets/paypal.svg" alt="PayPal" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/paypal.svg"
+                    alt=""
+                  />
                   <span>PayPal</span>
                 </div>
               </div>
             </div>
 
             <div class="text-center">
-              <h3 class="text-xl font-bold mb-6">Infrastructure & Backend</h3>
+              <h3 class="text-xl font-bold mb-6">
+                Infrastructure &amp; Backend
+              </h3>
               <div class="flex justify-center flex-wrap gap-6">
                 <div class="tech-card">
-                  <img src="assets/nodejs.svg" alt="Node.js" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/nodejs.svg"
+                    alt=""
+                  />
                   <span>Node.js</span>
                 </div>
                 <div class="tech-card">
-                  <img src="assets/python.svg" alt="Python" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/python.svg"
+                    alt=""
+                  />
                   <span>Python</span>
                 </div>
                 <div class="tech-card">
-                  <img src="assets/docker.svg" alt="Docker" />
+                  <img
+                    loading="lazy"
+                    width="64"
+                    height="64"
+                    src="/assets/docker.svg"
+                    alt=""
+                  />
                   <span>Docker</span>
                 </div>
               </div>
             </div>
           </div>
+          <p class="text-center text-sm text-gray-400 mt-10">
+            Also working with Liquid, WooCommerce, Next.js, PostgreSQL and REST
+            APIs.
+          </p>
         </div>
       </section>
-
       <!-- CONTACT & FREE AUDIT -->
+      <section class="max-w-7xl mx-auto px-6 py-12" id="faq">
+        <h2 class="text-3xl font-bold mb-7">Frequently asked questions</h2>
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="glass-card rounded-xl p-6">
+            <h3 class="font-semibold text-lg mb-3">
+              Can you work on an existing Shopify store?
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              Yes. I can help with existing Shopify themes, custom sections,
+              product filtering, cart functionality and delivery logic. Changes
+              can be reviewed in a duplicate theme before publishing.
+            </p>
+          </article>
+          <article class="glass-card rounded-xl p-6">
+            <h3 class="font-semibold text-lg mb-3">
+              Do you work with digital agencies?
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              Yes. I offer white-label development support on an ad-hoc or
+              project basis, working alongside your existing team and processes.
+            </p>
+          </article>
+          <article class="glass-card rounded-xl p-6">
+            <h3 class="font-semibold text-lg mb-3">
+              Can you help with a website that is not on Shopify?
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              Yes. I also work with custom web applications, payment
+              integrations, APIs and selected WooCommerce requirements.
+            </p>
+          </article>
+          <article class="glass-card rounded-xl p-6">
+            <h3 class="font-semibold text-lg mb-3">
+              How much does freelance development cost?
+            </h3>
+            <p class="text-gray-300 leading-relaxed">
+              Pricing depends on the scope and complexity of the work. I can
+              provide an hourly estimate or a fixed project quote once I
+              understand your requirements.
+            </p>
+          </article>
+        </div>
+      </section>
       <section
-        id="contact"
         class="max-w-7xl mx-auto py-16 md:py-24 px-4 sm:px-6"
         data-aos="fade-up"
+        id="contact"
       >
         <div class="section-shell rounded-2xl shadow-xl p-5 sm:p-8 lg:p-10">
           <div
             class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
           >
             <div class="lg:col-span-5">
-              <h2
-                class="text-2xl sm:text-3xl md:text-4xl font-semibold mb-5 sm:mb-6"
+              <p
+                class="text-indigo-300 text-sm uppercase tracking-wide font-semibold mb-3"
               >
-                Free Ecommerce Store Audit
+                Project enquiries
+              </p>
+
+              <h2 class="text-3xl md:text-4xl font-bold mb-5">
+                Let’s discuss your development needs
               </h2>
 
-              <p
-                class="text-gray-300 mb-5 sm:mb-6 leading-relaxed text-sm sm:text-base"
-              >
-                I’ll review your store and show you where sales are being lost —
-                whether that is product page friction, weak trust signals,
-                mobile UX issues or a messy checkout path.
+              <p class="text-gray-300 leading-relaxed mb-4">
+                Tell me what you need help with, whether it’s a Shopify issue, a
+                payment integration or additional development capacity for your
+                agency.
               </p>
 
-              <p
-                class="text-gray-400 mb-6 sm:mb-8 text-sm sm:text-base leading-relaxed"
-              >
-                You’ll get practical feedback you can act on. Not vague advice.
-                Not a padded report full of filler.
+              <p class="text-gray-400 leading-relaxed">
+                Include a link to your website, the problem you want to solve
+                and your expected budget or deadline if you know them. I can
+                then advise on scope and the best way forward.
               </p>
 
-              <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
-                <li class="flex items-start gap-2.5">
-                  <i
-                    data-lucide="check-circle-2"
-                    class="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 text-emerald-400 flex-shrink-0"
-                  ></i>
-                  <span>Conversion and checkout review</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i
-                    data-lucide="check-circle-2"
-                    class="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 text-emerald-400 flex-shrink-0"
-                  ></i>
-                  <span>UX and mobile usability issues</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i
-                    data-lucide="check-circle-2"
-                    class="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 text-emerald-400 flex-shrink-0"
-                  ></i>
-                  <span>Speed and performance red flags</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i
-                    data-lucide="check-circle-2"
-                    class="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 text-emerald-400 flex-shrink-0"
-                  ></i>
-                  <span>Prioritised next steps</span>
-                </li>
-              </ul>
+              <!-- Direct contact details -->
+              <div class="mt-8 pt-8 border-t border-white/10 space-y-6">
+                <!-- Email -->
+                <div>
+                  <p class="text-sm text-gray-400 mb-3">
+                    Prefer to email directly?
+                  </p>
+
+                  <a
+                    class="inline-flex items-center gap-3 text-indigo-300 font-medium hover:text-white transition-colors break-all"
+                    href="mailto:contact@hamzamohammed.com"
+                  >
+                    <i
+                      data-lucide="mail"
+                      class="w-5 h-5 flex-shrink-0"
+                      aria-hidden="true"
+                    ></i>
+
+                    contact@hamzamohammed.com
+                  </a>
+                </div>
+
+                <!-- Professional profiles -->
+                <div>
+                  <p class="text-sm text-gray-400 mb-3">Connect with me on</p>
+
+                  <div class="flex flex-wrap gap-3">
+                    <a
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-200 hover:bg-indigo-500/10 hover:border-indigo-400/30 hover:text-indigo-300 transition-colors"
+                      href="https://www.linkedin.com/in/hamza-mohammed-52979bbb"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <i
+                        data-lucide="linkedin"
+                        class="w-4 h-4"
+                        aria-hidden="true"
+                      ></i>
+
+                      LinkedIn
+
+                      <i
+                        data-lucide="external-link"
+                        class="w-3 h-3 text-gray-500"
+                        aria-hidden="true"
+                      ></i>
+                    </a>
+
+                    <a
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-200 hover:bg-emerald-500/10 hover:border-emerald-400/30 hover:text-emerald-300 transition-colors"
+                      href="https://www.upwork.com/freelancers/hamzam404?mp_source=share"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <i
+                        data-lucide="briefcase-business"
+                        class="w-4 h-4"
+                        aria-hidden="true"
+                      ></i>
+
+                      Upwork
+
+                      <i
+                        data-lucide="external-link"
+                        class="w-3 h-3 text-gray-500"
+                        aria-hidden="true"
+                      ></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-
             <div class="lg:col-span-7">
               <div
                 class="bg-gray-950/50 p-4 sm:p-6 md:p-8 rounded-xl space-y-5 max-w-2xl ml-auto border border-white/5"
               >
-                <div id="form-success" class="hidden text-center py-8 sm:py-10">
+                <div
+                  class="hidden text-center py-8 sm:py-10"
+                  id="form-success"
+                  role="status"
+                >
                   <div
                     class="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-500/15 rounded-full flex items-center justify-center mx-auto mb-4"
                   >
                     <i
-                      data-lucide="check-circle-2"
                       class="w-7 h-7 sm:w-8 sm:h-8 text-emerald-400"
+                      data-lucide="check-circle-2"
                     ></i>
                   </div>
                   <h3 class="text-xl sm:text-2xl font-semibold mb-2">
-                    Thanks — audit request received
+                    Thanks — enquiry received
                   </h3>
                   <p class="text-gray-400 text-sm sm:text-base">
-                    I’ll review your store and get back to you with practical
-                    feedback.
+                    I’ll review your requirements and get back to you.
                   </p>
                 </div>
-
                 <form
-                  id="contact-form"
                   action="#"
-                  method="post"
                   class="space-y-4 sm:space-y-5"
+                  id="contact-form"
+                  method="post"
                 >
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Your Name"
+                    <div>
+                      <label
+                        class="block text-sm font-medium text-gray-200 mb-2"
+                        for="enquiry-name"
+                        >Your name</label
+                      ><input
+                        autocomplete="name"
+                        class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        id="enquiry-name"
+                        name="name"
+                        placeholder="Your name"
+                        required=""
+                        type="text"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        class="block text-sm font-medium text-gray-200 mb-2"
+                        for="enquiry-email"
+                        >Email address</label
+                      ><input
+                        autocomplete="email"
+                        class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        id="enquiry-email"
+                        name="email"
+                        placeholder="you@company.com"
+                        required=""
+                        type="email"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label
+                      class="block text-sm font-medium text-gray-200 mb-2"
+                      for="enquiry-store_url"
+                      >Business or website URL</label
+                    ><input
+                      autocomplete="url"
                       class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                      required
-                    />
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Email Address"
-                      class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                      required
+                      id="enquiry-store_url"
+                      name="store_url"
+                      placeholder="https://yourwebsite.co.uk"
+                      required=""
+                      type="url"
                     />
                   </div>
-
-                  <input
-                    type="url"
-                    name="store_url"
-                    placeholder="Store URL"
-                    class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    required
-                  />
-
                   <select
+                    aria-hidden="true"
+                    class="hidden"
+                    hidden=""
                     name="revenue"
-                    class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    tabindex="-1"
                   >
                     <option value="">Monthly Revenue Range</option>
                     <option value="pre-launch">Pre-launch / $0</option>
@@ -856,47 +1196,56 @@
                     <option value="25k-100k">$25k - $100k</option>
                     <option value="100k+">$100k+</option>
                   </select>
-
-                  <textarea
-                    rows="5"
-                    name="issues"
-                    placeholder="What’s your biggest issue right now?"
-                    class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    required
-                  ></textarea>
-
+                  <div>
+                    <label
+                      class="block text-sm font-medium text-gray-200 mb-2"
+                      for="enquiry-issues"
+                      >What do you need help with?</label
+                    ><textarea
+                      class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      id="enquiry-issues"
+                      name="issues"
+                      placeholder="Tell me about your requirements, budget and ideal timeline."
+                      required=""
+                      rows="5"
+                    ></textarea>
+                  </div>
                   <input
-                    type="text"
-                    name="website"
-                    tabindex="-1"
+                    aria-hidden="true"
                     autocomplete="off"
                     class="hidden"
+                    name="website"
+                    tabindex="-1"
+                    type="text"
                   />
-
                   <button
+                    class="w-full min-h-[52px] bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-bold transition inline-flex items-center justify-center gap-2"
                     type="submit"
-                    class="w-full min-h-[52px] bg-indigo-500 hover:bg-indigo-600 px-6 py-3 rounded-lg font-bold transition inline-flex items-center justify-center gap-2"
                   >
-                    Request Audit
-                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    Send enquiry
+                    <i
+                      aria-hidden="true"
+                      class="w-5 h-5"
+                      data-lucide="arrow-right"
+                    ></i>
                   </button>
-
                   <p
-                    id="form-status"
+                    aria-live="polite"
                     class="text-sm text-gray-400 text-center pt-1"
+                    id="form-status"
+                    role="status"
                   ></p>
-
                   <div
                     class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-gray-400 text-center pt-2"
                   >
                     <span class="inline-flex items-center gap-2">
-                      <i data-lucide="clock" class="w-4 h-4 flex-shrink-0"></i>
+                      <i class="w-4 h-4 flex-shrink-0" data-lucide="clock"></i>
                       Usually replied to within 24–48 hours
                     </span>
                     <span class="inline-flex items-center gap-2">
                       <i
-                        data-lucide="check-circle-2"
                         class="w-4 h-4 flex-shrink-0"
+                        data-lucide="check-circle-2"
                       ></i>
                       No obligation
                     </span>
@@ -908,13 +1257,27 @@
         </div>
       </section>
     </main>
-
     <footer
-      class="bg-gray-950/40 py-10 text-center text-gray-400 border-t border-white/5"
+      class="bg-gray-950/40 py-10 px-6 text-gray-400 border-t border-white/5"
     >
-      © 2026 Hamza Mohammed — Ecommerce Developer for Small Brands
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5"
+      >
+        <div>
+          <p class="text-white font-semibold">Hamza Mohammed</p>
+          <p class="text-sm mt-1">
+            Freelance Shopify &amp; ecommerce developer · London, UK
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-5 text-sm">
+          <a class="hover:text-white" href="#services">Services</a
+          ><a class="hover:text-white" href="#agency">Agency support</a
+          ><a class="hover:text-white" href="/blog/index.html">Blog</a
+          ><a class="hover:text-white" href="#contact">Contact</a>
+        </div>
+        <p class="text-sm">© 2026 Hamza Mohammed</p>
+      </div>
     </footer>
-
     <script src="js/main.js"></script>
     <script src="js/contact.js"></script>
   </body>
