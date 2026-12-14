@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    {{head}}
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicon-branded-h-dot.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#020617" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
+    >
+      Skip to content
+    </a>
+
+    {{nav}} {{main}} {{footer}} {{scripts}}
+  </body>
+</html>

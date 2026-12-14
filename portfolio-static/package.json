@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "build:blog": "node scripts/build-blog.js"
+    "build:pages": "node scripts/build-pages.js",
+    "build:blog": "node scripts/build-blog.js",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i ./css/tailwind.css -o ./css/site.css --minify",
+    "build:site": "npm run build:pages && npm run build:blog && npm run build:css",
+    "watch:css": "tailwindcss -c tailwind.config.cjs -i ./css/tailwind.css -o ./css/site.css --watch"
   },
   "keywords": [],
   "author": "",
@@ -12,5 +16,8 @@
   "dependencies": {
     "gray-matter": "^4.0.3",
     "marked": "^18.0.3"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
   }
 }

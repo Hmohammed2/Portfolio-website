@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    
+    <title>Custom Stripe Subscription Integration Case Study | Hamza Mohammed</title>
+
+    <meta name="description" content="A custom recurring payment integration for an existing business using Stripe." />
+    <meta name="author" content="Hamza Mohammed" />
+
+    <link rel="canonical" href="https://hamzamohammed.com/case-studies/stripe-subscription-integration/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hamzamohammed.com/case-studies/stripe-subscription-integration/" />
+    <meta property="og:title" content="Custom Stripe Subscription Integration Case Study | Hamza Mohammed" />
+    <meta property="og:description" content="A custom recurring payment integration for an existing business using Stripe." />
+    <meta property="og:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://hamzamohammed.com/case-studies/stripe-subscription-integration/" />
+    <meta name="twitter:title" content="Custom Stripe Subscription Integration Case Study | Hamza Mohammed" />
+    <meta name="twitter:description" content="A custom recurring payment integration for an existing business using Stripe." />
+    <meta name="twitter:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+  
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicon-branded-h-dot.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#020617" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
+    >
+      Skip to content
+    </a>
+
+    <nav
+      class="fixed top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-950/90 to-gray-950/50 backdrop-blur z-50 border-b border-white/5"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between"
+      >
+        <a class="text-lg sm:text-xl font-bold tracking-tight" href="/"
+          >Hamza<span class="text-indigo-400">.</span> Mohammed</a
+        >
+        <ul class="hidden lg:flex items-center gap-6 text-gray-300">
+          <li><a class="hover:text-white" href="/#projects">Work</a></li>
+          <li><a class="hover:text-white" href="/#services">Services</a></li>
+          <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+          <li><a class="hover:text-white" href="/#about">About</a></li>
+          <li>
+            <a class="hover:text-white" href="/blog/">Blog</a>
+          </li>
+          <li>
+            <a
+              class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+              href="/#contact"
+              >Get in touch</a
+            >
+          </li>
+        </ul>
+        <button
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Open menu"
+          class="lg:hidden text-gray-300 hover:text-white focus:outline-none"
+          id="menu-toggle"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewbox="0 0 24 24"
+          >
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <div
+        class="hidden lg:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
+        id="nav-menu"
+      >
+        <ul class="flex flex-col px-6 py-6 space-y-4 text-gray-300">
+          <li><a class="block hover:text-white" href="/#projects">Work</a></li>
+          <li>
+            <a class="block hover:text-white" href="/#services">Services</a>
+          </li>
+          <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+          <li><a class="block hover:text-white" href="/#about">About</a></li>
+          <li>
+            <a class="block hover:text-white" href="/blog/">Blog</a>
+          </li>
+          <li>
+            <a
+              class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+              href="/#contact"
+              >Get in touch</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+ <main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
+  <article class="max-w-7xl mx-auto">
+    <!-- Breadcrumbs -->
+    <nav class="text-sm text-gray-400 mb-10" aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a href="/" class="hover:text-white"> Home </a>
+        </li>
+
+        <li aria-hidden="true">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </li>
+
+        <li>
+          <a href="/#projects" class="hover:text-white"> Case studies </a>
+        </li>
+
+        <li aria-hidden="true">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </li>
+
+        <li class="text-white" aria-current="page">Building a custom Stripe subscription checkout</li>
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <header class="max-w-4xl mx-auto text-center mb-12">
+      <p
+        class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-5"
+      >
+        Case study · Payment integrations
+      </p>
+
+      <h1
+        class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6"
+      >
+        Building a custom Stripe subscription checkout
+      </h1>
+
+      <p
+        class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto"
+      >
+        A custom recurring payment integration for an existing business using Stripe.
+      </p>
+
+      <!-- Technologies -->
+      <div class="flex flex-wrap justify-center gap-3 mt-6">
+        
+      </div>
+
+      <!-- Live project link -->
+      
+    </header>
+
+    <!-- Hero screenshot -->
+    
+
+    <!-- Project information -->
+    
+
+    <!-- Case study sections -->
+    <div class="max-w-6xl mx-auto space-y-16 md:space-y-24"></div>
+
+    <!-- Additional Markdown content -->
+    
+        <div class="max-w-4xl mx-auto mt-16 blog-content">
+          <h2>Project overview</h2>
+<p>An existing business required subscription payment
+functionality within its website.</p>
+<h2>The challenge</h2>
+<p>The client needed a reliable recurring payment
+integration that worked with their existing setup.</p>
+<h2>The solution</h2>
+<p>I implemented a custom Stripe subscription checkout
+and collaborated with the client&#39;s team on the
+deployment approach.</p>
+<h2>The outcome</h2>
+<p>The integration was delivered successfully, and the
+client subsequently returned for additional Stripe
+configuration work.</p>
+<h2>Technologies</h2>
+<p>Stripe, payment APIs and custom development.</p>
+
+        </div>
+      
+
+    <!-- Shared enquiry CTA -->
+    <div class="max-w-6xl mx-auto mt-16"><section class="section-shell rounded-2xl p-6 md:p-10 mt-12">
+  <p class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-3">
+    Development support
+  </p>
+
+  <h2 class="text-2xl md:text-3xl font-bold mb-3">
+    Have a similar technical challenge?
+  </h2>
+
+  <p class="text-gray-300 leading-relaxed mb-6">
+    Get in touch to discuss your requirements.
+  </p>
+
+  <a
+    href="/#contact"
+    class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-semibold transition"
+  >
+    Discuss your project
+
+    <i
+      data-lucide="arrow-right"
+      class="w-5 h-5"
+      aria-hidden="true"
+    ></i>
+  </a>
+</section>
+</div>
+
+    <!-- Back to projects -->
+    <div class="max-w-6xl mx-auto mt-8">
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-2 text-indigo-300 hover:text-white font-semibold transition"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+
+        Back to all projects
+      </a>
+    </div>
+  </article>
+</main>
+ <footer
+      class="bg-gray-950/40 py-10 px-6 text-gray-400 border-t border-white/5"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5"
+      >
+        <div>
+          <p class="text-white font-semibold">Hamza Mohammed</p>
+          <p class="text-sm mt-1">
+            Freelance Shopify &amp; ecommerce developer · London, UK
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-5 text-sm">
+          <a class="hover:text-white" href="/#services">Services</a
+          ><a class="hover:text-white" href="/#agency">Agency support</a
+          ><a class="hover:text-white" href="/blog/">Blog</a
+          ><a class="hover:text-white" href="/#contact">Contact</a>
+        </div>
+        <p class="text-sm">© 2026 Hamza Mohammed</p>
+      </div>
+    </footer>
+ <script src="/js/site.js"></script>
+  </body>
+</html>

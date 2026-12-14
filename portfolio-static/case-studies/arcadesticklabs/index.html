@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    
+    <title>Custom Ecommerce Development Case Study | ArcadeStickLabs | Hamza Mohammed</title>
+
+    <meta name="description" content="A custom ecommerce platform built for a specialist arcade hardware retailer, featuring flexible product management, integrated payments and order fulfilment tooling." />
+    <meta name="author" content="Hamza Mohammed" />
+
+    <link rel="canonical" href="https://hamzamohammed.com/case-studies/arcadesticklabs/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hamzamohammed.com/case-studies/arcadesticklabs/" />
+    <meta property="og:title" content="Custom Ecommerce Development Case Study | ArcadeStickLabs | Hamza Mohammed" />
+    <meta property="og:description" content="A custom ecommerce platform built for a specialist arcade hardware retailer, featuring flexible product management, integrated payments and order fulfilment tooling." />
+    <meta property="og:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://hamzamohammed.com/case-studies/arcadesticklabs/" />
+    <meta name="twitter:title" content="Custom Ecommerce Development Case Study | ArcadeStickLabs | Hamza Mohammed" />
+    <meta name="twitter:description" content="A custom ecommerce platform built for a specialist arcade hardware retailer, featuring flexible product management, integrated payments and order fulfilment tooling." />
+    <meta name="twitter:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+  
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicon-branded-h-dot.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#020617" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
+    >
+      Skip to content
+    </a>
+
+    <nav
+      class="fixed top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-950/90 to-gray-950/50 backdrop-blur z-50 border-b border-white/5"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between"
+      >
+        <a class="text-lg sm:text-xl font-bold tracking-tight" href="/"
+          >Hamza<span class="text-indigo-400">.</span> Mohammed</a
+        >
+        <ul class="hidden lg:flex items-center gap-6 text-gray-300">
+          <li><a class="hover:text-white" href="/#projects">Work</a></li>
+          <li><a class="hover:text-white" href="/#services">Services</a></li>
+          <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+          <li><a class="hover:text-white" href="/#about">About</a></li>
+          <li>
+            <a class="hover:text-white" href="/blog/">Blog</a>
+          </li>
+          <li>
+            <a
+              class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+              href="/#contact"
+              >Get in touch</a
+            >
+          </li>
+        </ul>
+        <button
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Open menu"
+          class="lg:hidden text-gray-300 hover:text-white focus:outline-none"
+          id="menu-toggle"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewbox="0 0 24 24"
+          >
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <div
+        class="hidden lg:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
+        id="nav-menu"
+      >
+        <ul class="flex flex-col px-6 py-6 space-y-4 text-gray-300">
+          <li><a class="block hover:text-white" href="/#projects">Work</a></li>
+          <li>
+            <a class="block hover:text-white" href="/#services">Services</a>
+          </li>
+          <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+          <li><a class="block hover:text-white" href="/#about">About</a></li>
+          <li>
+            <a class="block hover:text-white" href="/blog/">Blog</a>
+          </li>
+          <li>
+            <a
+              class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+              href="/#contact"
+              >Get in touch</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+ <main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
+  <article class="max-w-7xl mx-auto">
+    <!-- Breadcrumbs -->
+    <nav class="text-sm text-gray-400 mb-10" aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a href="/" class="hover:text-white"> Home </a>
+        </li>
+
+        <li aria-hidden="true">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </li>
+
+        <li>
+          <a href="/#projects" class="hover:text-white"> Case studies </a>
+        </li>
+
+        <li aria-hidden="true">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </li>
+
+        <li class="text-white" aria-current="page">ArcadeStickLabs</li>
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <header class="max-w-4xl mx-auto text-center mb-12">
+      <p
+        class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-5"
+      >
+        Case study · Custom ecommerce development
+      </p>
+
+      <h1
+        class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6"
+      >
+        Building a custom ecommerce platform for ArcadeStickLabs
+      </h1>
+
+      <p
+        class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto"
+      >
+        A custom ecommerce platform built for a specialist arcade hardware retailer, featuring flexible product management, integrated payments and order fulfilment tooling.
+      </p>
+
+      <!-- Technologies -->
+      <div class="flex flex-wrap justify-center gap-3 mt-6">
+        
+        <span
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-sm font-medium"
+        >
+          Next.js
+        </span>
+      
+        <span
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-sm font-medium"
+        >
+          React
+        </span>
+      
+        <span
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-sm font-medium"
+        >
+          TypeScript
+        </span>
+      
+        <span
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-sm font-medium"
+        >
+          Django
+        </span>
+      
+        <span
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-sm font-medium"
+        >
+          PostgreSQL
+        </span>
+      
+        <span
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-sm font-medium"
+        >
+          Stripe
+        </span>
+      
+        <span
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-sm font-medium"
+        >
+          PayPal
+        </span>
+      
+        <span
+          class="inline-flex items-center px-4 py-2 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-indigo-200 text-sm font-medium"
+        >
+          Tailwind CSS
+        </span>
+      
+      </div>
+
+      <!-- Live project link -->
+      
+    <div class="mt-8">
+      <a
+        href="https://arcadesticklabs.co.uk/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-semibold transition"
+      >
+        Visit live website
+
+        <i
+          data-lucide="external-link"
+          class="w-4 h-4"
+          aria-hidden="true"
+        ></i>
+      </a>
+    </div>
+  
+    </header>
+
+    <!-- Hero screenshot -->
+    
+    <figure class="mb-12 md:mb-16">
+
+      <div
+        class="rounded-2xl overflow-hidden border border-white/10 bg-gray-950/50 shadow-xl"
+      >
+        <a
+          href="/assets/case-studies/case-hero-arcadesticklabs.webp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open full-size screenshot"
+          class="block"
+        >
+          <img
+            src="/assets/case-studies/case-hero-arcadesticklabs.webp"
+            alt="ArcadeStickLabs custom ecommerce storefront"
+            class="w-full h-auto object-contain"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </a>
+      </div>
+
+      
+            <figcaption
+              class="text-sm text-gray-400 text-center mt-3"
+            >
+              The ArcadeStickLabs ecommerce platform
+            </figcaption>
+          
+
+    </figure>
+  
+
+    <!-- Project information -->
+    
+    <dl
+      class="section-shell rounded-2xl p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 md:mb-24"
+    >
+      
+            <div>
+              <dt class="text-sm text-gray-400 mb-2">
+                Project type
+              </dt>
+
+              <dd class="text-lg text-white font-semibold">
+                Custom ecommerce platform
+              </dd>
+            </div>
+          
+            <div>
+              <dt class="text-sm text-gray-400 mb-2">
+                My role
+              </dt>
+
+              <dd class="text-lg text-white font-semibold">
+                Full-stack developer and owner
+              </dd>
+            </div>
+          
+            <div>
+              <dt class="text-sm text-gray-400 mb-2">
+                Industry
+              </dt>
+
+              <dd class="text-lg text-white font-semibold">
+                Gaming and arcade hardware
+              </dd>
+            </div>
+          
+            <div>
+              <dt class="text-sm text-gray-400 mb-2">
+                Engagement
+              </dt>
+
+              <dd class="text-lg text-white font-semibold">
+                Independent project
+              </dd>
+            </div>
+          
+    </dl>
+  
+
+    <!-- Case study sections -->
+    <div class="max-w-6xl mx-auto space-y-16 md:space-y-24">
+        <section>
+
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-indigo-400 font-semibold text-lg">
+              01
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+              The challenge
+            </h2>
+          </div>
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+          >
+
+            <div
+              class="blog-content min-w-0 "
+            >
+              <p>ArcadeStickLabs is a specialist retailer of arcade
+hardware and fighting game controller components.</p>
+<p>The platform needed to accommodate a range of
+specialist products, product variants and fulfilment
+requirements without making day-to-day store
+management unnecessarily complicated.</p>
+<p>Key technical requirements included:</p>
+<ul>
+<li>Flexible product and variant management.</li>
+<li>A straightforward customer purchasing experience.</li>
+<li>Integrated payment processing.</li>
+<li>Infrastructure capable of supporting new products.</li>
+</ul>
+
+            </div>
+
+            
+                  <div
+                    class="min-w-0 "
+                  >
+                    
+    <figure class="min-w-0">
+
+      <div
+        class="rounded-2xl overflow-hidden border border-white/10 bg-gray-950/50 shadow-xl"
+      >
+        <a
+          href="/assets/case-studies/case-cart.webp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open full-size screenshot"
+          class="block"
+        >
+          <img
+            src="/assets/case-studies/case-cart.webp"
+            alt="ArcadeStickLabs shopping cart interface"
+            class="w-full h-auto object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </div>
+
+      
+            <figcaption
+              class="text-sm text-gray-400 text-center mt-3"
+            >
+              Shopping cart and product management functionality
+            </figcaption>
+          
+
+    </figure>
+  
+                  </div>
+                
+
+          </div>
+        </section>
+      
+        <section>
+
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-indigo-400 font-semibold text-lg">
+              02
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+              The solution
+            </h2>
+          </div>
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+          >
+
+            <div
+              class="blog-content min-w-0 lg:order-2"
+            >
+              <p>I designed and developed a custom ecommerce
+platform using Next.js for the storefront and
+Django for the backend.</p>
+<p>The architecture provides control over the customer
+experience and business logic.</p>
+<p>The implementation included:</p>
+<ul>
+<li>A responsive, custom-built storefront.</li>
+<li>Product and variant management.</li>
+<li>Stripe and PayPal payment integrations.</li>
+<li>Backend order management functionality.</li>
+<li>SEO-friendly product and category pages.</li>
+<li>Background processing for operational tasks.</li>
+</ul>
+
+            </div>
+
+            
+                  <div
+                    class="min-w-0 lg:order-1"
+                  >
+                    
+    <figure class="min-w-0">
+
+      <div
+        class="rounded-2xl overflow-hidden border border-white/10 bg-gray-950/50 shadow-xl"
+      >
+        <a
+          href="/assets/case-studies/case-product.webp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open full-size screenshot"
+          class="block"
+        >
+          <img
+            src="/assets/case-studies/case-product.webp"
+            alt="Custom ArcadeStickLabs product page"
+            class="w-full h-auto object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </div>
+
+      
+            <figcaption
+              class="text-sm text-gray-400 text-center mt-3"
+            >
+              Custom product presentation and variant selection
+            </figcaption>
+          
+
+    </figure>
+  
+                  </div>
+                
+
+          </div>
+        </section>
+      
+        <section>
+
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-indigo-400 font-semibold text-lg">
+              03
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+              Payments and checkout
+            </h2>
+          </div>
+
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
+          >
+
+            <div
+              class="blog-content min-w-0 "
+            >
+              <p>The payment flow was integrated directly into
+the ecommerce architecture.</p>
+<p>Stripe and PayPal provide customers with
+different payment options, while the backend
+manages the relationship between payments
+and orders.</p>
+<p>This allows payment functionality to evolve
+alongside the rest of the platform.</p>
+
+            </div>
+
+            
+                  <div
+                    class="min-w-0 "
+                  >
+                    
+    <figure class="min-w-0">
+
+      <div
+        class="rounded-2xl overflow-hidden border border-white/10 bg-gray-950/50 shadow-xl"
+      >
+        <a
+          href="/assets/case-studies/case-checkout.webp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open full-size screenshot"
+          class="block"
+        >
+          <img
+            src="/assets/case-studies/case-checkout.webp"
+            alt="ArcadeStickLabs ecommerce checkout interface"
+            class="w-full h-auto object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </div>
+
+      
+            <figcaption
+              class="text-sm text-gray-400 text-center mt-3"
+            >
+              Integrated ecommerce checkout experience
+            </figcaption>
+          
+
+    </figure>
+  
+                  </div>
+                
+
+          </div>
+        </section>
+      
+        <section>
+
+          <div class="flex items-center gap-3 mb-6">
+            <span class="text-indigo-400 font-semibold text-lg">
+              04
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+              The outcome
+            </h2>
+          </div>
+
+          <div
+            class="max-w-4xl"
+          >
+
+            <div
+              class="blog-content min-w-0 "
+            >
+              <p>The project resulted in a live ecommerce
+platform with integrated product management,
+payment processing and order management.</p>
+<p>The custom architecture allows new functionality
+to be introduced as business requirements evolve.</p>
+<p>As both the developer and store owner, I continue
+to maintain and improve the platform based on
+real operational requirements.</p>
+
+            </div>
+
+            
+
+          </div>
+        </section>
+      </div>
+
+    <!-- Additional Markdown content -->
+    
+        <div class="max-w-4xl mx-auto mt-16 blog-content">
+          <h2>Looking for similar functionality?</h2>
+<p>I provide custom ecommerce development and technical
+integration services for businesses that need more
+flexibility from their existing platforms.</p>
+<p><a href="/#services">Explore my development services</a>.</p>
+
+        </div>
+      
+
+    <!-- Shared enquiry CTA -->
+    <div class="max-w-6xl mx-auto mt-16"><section class="section-shell rounded-2xl p-6 md:p-10 mt-12">
+  <p class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-3">
+    Development support
+  </p>
+
+  <h2 class="text-2xl md:text-3xl font-bold mb-3">
+    Have a similar technical challenge?
+  </h2>
+
+  <p class="text-gray-300 leading-relaxed mb-6">
+    Get in touch to discuss your requirements.
+  </p>
+
+  <a
+    href="/#contact"
+    class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-semibold transition"
+  >
+    Discuss your project
+
+    <i
+      data-lucide="arrow-right"
+      class="w-5 h-5"
+      aria-hidden="true"
+    ></i>
+  </a>
+</section>
+</div>
+
+    <!-- Back to projects -->
+    <div class="max-w-6xl mx-auto mt-8">
+      <a
+        href="/#projects"
+        class="inline-flex items-center gap-2 text-indigo-300 hover:text-white font-semibold transition"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+
+        Back to all projects
+      </a>
+    </div>
+  </article>
+</main>
+ <footer
+      class="bg-gray-950/40 py-10 px-6 text-gray-400 border-t border-white/5"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5"
+      >
+        <div>
+          <p class="text-white font-semibold">Hamza Mohammed</p>
+          <p class="text-sm mt-1">
+            Freelance Shopify &amp; ecommerce developer · London, UK
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-5 text-sm">
+          <a class="hover:text-white" href="/#services">Services</a
+          ><a class="hover:text-white" href="/#agency">Agency support</a
+          ><a class="hover:text-white" href="/blog/">Blog</a
+          ><a class="hover:text-white" href="/#contact">Contact</a>
+        </div>
+        <p class="text-sm">© 2026 Hamza Mohammed</p>
+      </div>
+    </footer>
+ <script src="/js/site.js"></script>
+  </body>
+</html>

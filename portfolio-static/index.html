@@ -1,9 +1,9 @@
 <!doctype html>
-
 <html lang="en-GB">
   <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>
       Freelance Shopify &amp; Ecommerce Developer UK | Hamza Mohammed
     </title>
@@ -84,125 +84,37 @@
         ]
       }
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        background: linear-gradient(
-          to bottom,
-          #020617 0%,
-          #0f172a 35%,
-          #111827 100%
-        );
-        color: #f8fafc;
-      }
-
-      .section-shell {
-        background: rgba(31, 41, 55, 0.55);
-        backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-      }
-
-      .glass-card {
-        background: rgba(17, 24, 39, 0.75);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      .tech-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .tech-card img {
-        width: 64px;
-        height: 64px;
-        object-fit: contain;
-        background: white;
-        padding: 0.75rem;
-        border-radius: 0.75rem;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      }
-
-      .tech-card span {
-        font-size: 0.875rem;
-        color: #e5e7eb;
-      }
-
-      .gradient-border {
-        position: relative;
-        overflow: hidden;
-      }
-
-      .gradient-border::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        padding: 1px;
-        border-radius: inherit;
-        background: linear-gradient(
-          135deg,
-          rgba(96, 165, 250, 0.4),
-          rgba(168, 85, 247, 0.3)
-        );
-        -webkit-mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-      }
-
-      .stat-pill {
-        background: rgba(15, 23, 42, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      section[id] {
-        scroll-margin-top: 100px;
-      }
-      a:focus-visible,
-      button:focus-visible,
-      input:focus-visible,
-      select:focus-visible,
-      textarea:focus-visible,
-      summary:focus-visible {
-        outline: 2px solid #a5b4fc;
-        outline-offset: 4px;
-      }
-      [data-aos] {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-    </style>
+    
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicon-branded-h-dot.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#020617" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
+
   <body>
     <a
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
       href="#main-content"
-      >Skip to content</a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
     >
+      Skip to content
+    </a>
+
     <nav
       class="fixed top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-950/90 to-gray-950/50 backdrop-blur z-50 border-b border-white/5"
     >
@@ -212,18 +124,18 @@
         <a class="text-lg sm:text-xl font-bold tracking-tight" href="/"
           >Hamza<span class="text-indigo-400">.</span> Mohammed</a
         >
-        <ul class="hidden md:flex items-center gap-6 text-gray-300">
-          <li><a class="hover:text-white" href="#projects">Work</a></li>
-          <li><a class="hover:text-white" href="#services">Services</a></li>
-          <li><a class="hover:text-white" href="#agency">For agencies</a></li>
-          <li><a class="hover:text-white" href="#about">About</a></li>
+        <ul class="hidden lg:flex items-center gap-6 text-gray-300">
+          <li><a class="hover:text-white" href="/#projects">Work</a></li>
+          <li><a class="hover:text-white" href="/#services">Services</a></li>
+          <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+          <li><a class="hover:text-white" href="/#about">About</a></li>
           <li>
-            <a class="hover:text-white" href="/blog/index.html">Blog</a>
+            <a class="hover:text-white" href="/blog/">Blog</a>
           </li>
           <li>
             <a
               class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
-              href="#contact"
+              href="/#contact"
               >Get in touch</a
             >
           </li>
@@ -232,7 +144,7 @@
           aria-controls="nav-menu"
           aria-expanded="false"
           aria-label="Open menu"
-          class="md:hidden text-gray-300 hover:text-white focus:outline-none"
+          class="lg:hidden text-gray-300 hover:text-white focus:outline-none"
           id="menu-toggle"
         >
           <svg
@@ -251,30 +163,30 @@
         </button>
       </div>
       <div
-        class="hidden md:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
+        class="hidden lg:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
         id="nav-menu"
       >
         <ul class="flex flex-col px-6 py-6 space-y-4 text-gray-300">
-          <li><a class="block hover:text-white" href="#projects">Work</a></li>
+          <li><a class="block hover:text-white" href="/#projects">Work</a></li>
           <li>
-            <a class="block hover:text-white" href="#services">Services</a>
+            <a class="block hover:text-white" href="/#services">Services</a>
           </li>
-          <li><a class="hover:text-white" href="#agency">For agencies</a></li>
-          <li><a class="block hover:text-white" href="#about">About</a></li>
+          <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+          <li><a class="block hover:text-white" href="/#about">About</a></li>
           <li>
-            <a class="block hover:text-white" href="/blog/index.html">Blog</a>
+            <a class="block hover:text-white" href="/blog/">Blog</a>
           </li>
           <li>
             <a
               class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
-              href="#contact"
+              href="/#contact"
               >Get in touch</a
             >
           </li>
         </ul>
       </div>
     </nav>
-    <main class="pt-20 md:pt-24" id="main-content">
+ <main class="pt-20 md:pt-24" id="main-content">
       <!-- HERO SECTION -->
       <section
         class="relative overflow-hidden px-6 pt-16 pb-16 md:pt-24 md:pb-24"
@@ -1257,7 +1169,7 @@
         </div>
       </section>
     </main>
-    <footer
+ <footer
       class="bg-gray-950/40 py-10 px-6 text-gray-400 border-t border-white/5"
     >
       <div
@@ -1270,15 +1182,16 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-5 text-sm">
-          <a class="hover:text-white" href="#services">Services</a
-          ><a class="hover:text-white" href="#agency">Agency support</a
-          ><a class="hover:text-white" href="/blog/index.html">Blog</a
-          ><a class="hover:text-white" href="#contact">Contact</a>
+          <a class="hover:text-white" href="/#services">Services</a
+          ><a class="hover:text-white" href="/#agency">Agency support</a
+          ><a class="hover:text-white" href="/blog/">Blog</a
+          ><a class="hover:text-white" href="/#contact">Contact</a>
         </div>
         <p class="text-sm">© 2026 Hamza Mohammed</p>
       </div>
     </footer>
-    <script src="js/main.js"></script>
+ <script src="js/main.js"></script>
     <script src="js/contact.js"></script>
+
   </body>
 </html>
