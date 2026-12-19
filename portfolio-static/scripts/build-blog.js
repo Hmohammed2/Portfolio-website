@@ -5,6 +5,7 @@ const matter = require("gray-matter");
 const { marked } = require("marked");
 
 const siteUrl = "https://hamzamohammed.com";
+const he = require("he");
 
 const rootDir = path.join(__dirname, "..");
 const postsDir = path.join(rootDir, "posts");
@@ -56,14 +57,15 @@ function estimateReadTimeFromHtml(html) {
 }
 
 function slugify(text = "") {
-  return text
+  return he
+    .decode(text.replace(/<[^>]*>/g, ""))
     .toLowerCase()
     .trim()
-    .replace(/<[^>]*>/g, "")
-    .replace(/&amp;/g, "and")
+    .replace(/&/g, "and")
     .replace(/[^\w\s-]/g, "")
     .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 function addHeadingIdsAndExtractToc(html) {
@@ -71,7 +73,7 @@ function addHeadingIdsAndExtractToc(html) {
   const usedIds = new Set();
 
   const updatedHtml = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, innerHtml) => {
-    const plainText = innerHtml.replace(/<[^>]*>/g, "").trim();
+    const plainText = he.decode(innerHtml.replace(/<[^>]*>/g, "")).trim();
 
     const baseId = slugify(plainText) || "section";
 
@@ -151,7 +153,7 @@ function createPostHtml(post) {
   const tocHtml = createTableOfContents(post.toc || []);
 
   return renderLayout({
-  head: `
+    head: `
   ${createHead({
     title: `${post.title} | Hamza Mohammed`,
     description: post.description,
@@ -184,7 +186,7 @@ function createPostHtml(post) {
     })}
   </script>
 `,
-  main: `<main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
+    main: `<main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
     <article class="max-w-7xl mx-auto">
 
       <!-- Breadcrumbs -->
@@ -387,8 +389,8 @@ function createPostHtml(post) {
       </div>
     </article>
   </main>`,
-  active: ""
-});
+    active: "",
+  });
 }
 
 // ==========================================
@@ -575,7 +577,7 @@ function createIndexHtml(posts) {
     .join("");
 
   return renderLayout({
-  head: `
+    head: `
   ${createHead({
     title: "Ecommerce Development Articles | Hamza Mohammed",
 
@@ -606,7 +608,7 @@ function createIndexHtml(posts) {
     })}
   </script>
 `,
-  main: `<main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
+    main: `<main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
     <section class="max-w-7xl mx-auto">
 
       <!-- Breadcrumbs -->
@@ -816,8 +818,8 @@ function createIndexHtml(posts) {
 
     </section>
   </main>`,
-  active: "blog"
-});
+    active: "blog",
+  });
 }
 
 // ==========================================

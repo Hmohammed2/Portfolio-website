@@ -4,7 +4,7 @@ const projects = [
     title: "ArcadeStickLabs",
     description:
       "A fully custom-built ordering system designed for fast repeat purchasing complex product variants and scalable catalogue growth — built to replace manual order handling and support future B2B trade expansion.",
-    link: "/case-studies/arcadesticklabs.html",
+    link: "/case-studies/arcadesticklabs",
     external: false,
   },
   {
@@ -20,7 +20,7 @@ const projects = [
     title: "Talibah Match",
     description:
       "A matrimonial platform for matching Muslims seeking knowledge.",
-    link: "/case-studies/talibah.html",
+    link: "/case-studies/talibah",
     external: false,
   },
   {
