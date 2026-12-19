@@ -73,9 +73,9 @@ app.post("/api/send-email", async (req, res) => {
   console.log("RAW BODY:", req.body);
   console.log("HEADERS:", req.headers["content-type"]);
 
-  const { name, email, issues, store_url, revenue } = req.body;
+  const { name, email, issues, store_url } = req.body ?? {};
 
-  if (!name || !email || !store_url || !revenue || !issues) {
+  if (!name || !email || !store_url || !issues) {
     return res.status(400).json({ error: "All fields are required" });
   }
 
@@ -105,7 +105,6 @@ app.post("/api/send-email", async (req, res) => {
                     <p><strong>Name:</strong> ${name}</p>
                     <p><strong>Email:</strong> ${email}</p>
                     <p><strong>Store URL:</strong> ${store_url}</p>
-                    <p><strong>Revenue:</strong> ${revenue}</p>
                     <p><strong>Message:</strong></p>
                     <p>${issues}</p>
                 </div>
@@ -118,13 +117,20 @@ app.post("/api/send-email", async (req, res) => {
     await sendEmail(
       "hamza_mohammed15@hotmail.com",
       `New Lead – ${email}`,
-      `Name: ${name}\nEmail: ${email}\nStore URL: ${store_url}\nRevenue: ${revenue}\nMessage:\n${issues}`,
+      `Name: ${name}\nEmail: ${email}\nStore URL: ${store_url}\nMessage:\n${issues}`,
       htmlContent,
     );
 
     res.json({ success: true });
   } catch (err) {
-    console.error(err);
+    console.error("Email submission failed:", {
+      message: err.message,
+      code: err.code,
+      statusCode: err.statusCode,
+      body: err.body,
+      stack: err.stack,
+    });
+
     res.status(500).json({ error: "Mail failed" });
   }
 });
