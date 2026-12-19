@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       if (response.ok) {
-        setStatus("✅ Audit request sent successfully!");
+        setStatus("✅ Thanks — enquiry received successfully!");
         form.reset();
       } else {
         setStatus("❌ Failed to send. Please try again.");
