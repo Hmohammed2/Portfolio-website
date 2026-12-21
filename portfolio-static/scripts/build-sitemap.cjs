@@ -10,6 +10,7 @@ const ignoredDirs = new Set([
   "templates",
   "assets",
   "src",
+  "pages",
 ]);
 
 const ignoredFiles = new Set(["404.html", "500.html", "thank-you.html"]);
