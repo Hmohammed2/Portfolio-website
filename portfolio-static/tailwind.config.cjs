@@ -5,6 +5,8 @@ module.exports = {
     "./pages/**/*.md",
     "./posts/**/*.md",
     "./scripts/**/*.js",
+    "./services/**/*.html",
+    "./scripts/build-services.js",
     "./js/**/*.js",
   ],
 

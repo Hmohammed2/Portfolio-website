@@ -7,8 +7,9 @@
     "build:sitemap": "node scripts/build-sitemap.cjs",
     "build:pages": "node scripts/build-pages.js",
     "build:blog": "node scripts/build-blog.js",
+    "build:services": "node scripts/build-services.js",
     "build:css": "tailwindcss -c tailwind.config.cjs -i ./css/tailwind.css -o ./css/site.css --minify",
-    "build:site": "npm run build:pages && npm run build:blog && npm run build:css",
+    "build:site": "npm run build:pages && npm run build:blog && npm run build:services && npm run build:css",
     "watch:css": "tailwindcss -c tailwind.config.cjs -i ./css/tailwind.css -o ./css/site.css --watch"
   },
   "keywords": [],
