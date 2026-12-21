@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "build": "npm run build:site && npm run build:sitemap",
+    "build:sitemap": "node scripts/build-sitemap.cjs",
     "build:pages": "node scripts/build-pages.js",
     "build:blog": "node scripts/build-blog.js",
     "build:css": "tailwindcss -c tailwind.config.cjs -i ./css/tailwind.css -o ./css/site.css --minify",
