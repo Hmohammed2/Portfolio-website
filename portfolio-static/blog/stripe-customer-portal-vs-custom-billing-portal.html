@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WGFFP9RF"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+
+    
+  
+    <title>Stripe Customer Portal vs Custom Billing Portal: Which Should You Use? | Hamza Mohammed</title>
+
+    <meta name="description" content="Compare Stripe&#39;s hosted Customer Portal with a custom billing dashboard for SaaS and subscription businesses, covering features, security and development costs." />
+    <meta name="author" content="Hamza Mohammed" />
+
+    <link rel="canonical" href="https://hamzamohammed.com/blog/stripe-customer-portal-vs-custom-billing-portal.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hamzamohammed.com/blog/stripe-customer-portal-vs-custom-billing-portal.html" />
+    <meta property="og:title" content="Stripe Customer Portal vs Custom Billing Portal: Which Should You Use? | Hamza Mohammed" />
+    <meta property="og:description" content="Compare Stripe&#39;s hosted Customer Portal with a custom billing dashboard for SaaS and subscription businesses, covering features, security and development costs." />
+    <meta property="og:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://hamzamohammed.com/blog/stripe-customer-portal-vs-custom-billing-portal.html" />
+    <meta name="twitter:title" content="Stripe Customer Portal vs Custom Billing Portal: Which Should You Use? | Hamza Mohammed" />
+    <meta name="twitter:description" content="Compare Stripe&#39;s hosted Customer Portal with a custom billing dashboard for SaaS and subscription businesses, covering features, security and development costs." />
+    <meta name="twitter:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+  
+
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Stripe Customer Portal vs Custom Billing Portal: Which Should You Use?",
+  "description": "Compare Stripe's hosted Customer Portal with a custom billing dashboard for SaaS and subscription businesses, covering features, security and development costs.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "Hamza Mohammed",
+    "url": "https://hamzamohammed.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Hamza Mohammed"
+  },
+  "mainEntityOfPage": "https://hamzamohammed.com/blog/stripe-customer-portal-vs-custom-billing-portal.html",
+  "image": "https://hamzamohammed.com/assets/HamzaM.webp"
+}
+  </script>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicon-branded-h-dot.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#020617" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
+    >
+      Skip to content
+    </a>
+
+    <nav
+  class="fixed top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-950/90 to-gray-950/50 backdrop-blur z-50 border-b border-white/5"
+>
+  <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+    <a class="text-lg sm:text-xl font-bold tracking-tight" href="/"
+      >Hamza<span class="text-indigo-400">.</span> Mohammed</a
+    >
+    <ul class="hidden lg:flex items-center gap-6 text-gray-300">
+      <li><a class="hover:text-white" href="/#projects">Work</a></li>
+      <li><a class="hover:text-white" href="/services/">Services</a></li>
+      <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+      <li><a class="hover:text-white" href="/#about">About</a></li>
+      <li>
+        <a class="hover:text-white" href="/blog/">Blog</a>
+      </li>
+      <li>
+        <a
+          class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          href="/#contact"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+    <button
+      aria-controls="nav-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+      class="lg:hidden text-gray-300 hover:text-white focus:outline-none"
+      id="menu-toggle"
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewbox="0 0 24 24"
+      >
+        <path
+          d="M4 6h16M4 12h16M4 18h16"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        ></path>
+      </svg>
+    </button>
+  </div>
+  <div
+    class="hidden lg:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
+    id="nav-menu"
+  >
+    <ul class="flex flex-col px-6 py-6 space-y-4 text-gray-300">
+      <li><a class="block hover:text-white" href="/#projects">Work</a></li>
+      <li>
+        <a class="block hover:text-white" href="/#services">Services</a>
+      </li>
+      <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+      <li><a class="block hover:text-white" href="/#about">About</a></li>
+      <li>
+        <a class="block hover:text-white" href="/blog/">Blog</a>
+      </li>
+      <li>
+        <a
+          class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          href="/#contact"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>
+ <main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
+    <article class="max-w-7xl mx-auto">
+
+      <!-- Breadcrumbs -->
+
+      <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li>
+            <a href="/" class="hover:text-white">Home</a>
+          </li>
+
+          <li aria-hidden="true">
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            ></i>
+          </li>
+
+          <li>
+            <a href="/blog/" class="hover:text-white">Blog</a>
+          </li>
+
+          <li aria-hidden="true">
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            ></i>
+          </li>
+
+          <li>
+            <span class="text-white" aria-current="page">
+              Stripe Customer Portal vs Custom Billing Portal: Which Should You Use?
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Article header -->
+
+      <header class="mb-10 md:mb-14 max-w-4xl">
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500/15 text-indigo-200 border border-indigo-400/20 rounded-full text-sm mb-6"
+        >
+          Payment Integrations
+        </span>
+
+        <h1
+          class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-6"
+        >
+          Stripe Customer Portal vs Custom Billing Portal: Which Should You Use?
+        </h1>
+
+        <p
+          class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mb-6"
+        >
+          Compare Stripe's hosted Customer Portal with a custom billing dashboard for SaaS and subscription businesses, covering features, security and development costs.
+        </p>
+
+        <!-- Author information -->
+
+        <div class="flex flex-wrap items-center gap-3 text-sm text-gray-400">
+          <a
+            href="/#about"
+            class="inline-flex items-center gap-2 hover:text-white transition"
+          >
+            <img
+              src="/assets/HamzaM.webp"
+              alt=""
+              width="32"
+              height="32"
+              class="w-8 h-8 rounded-full object-cover"
+            />
+
+            By Hamza Mohammed
+          </a>
+
+          <span>•</span>
+
+          <time datetime="2026-12-22">
+            22 December 2026
+          </time>
+
+          <span>•</span>
+
+          <span>8 min read</span>
+        </div>
+      </header>
+
+      <!-- Mobile table of contents -->
+
+      
+            <div class="lg:hidden mb-8">
+              
+    <div class="glass-card rounded-2xl p-5">
+      <p class="text-sm font-semibold text-white mb-4">
+        On this page
+      </p>
+
+      <nav aria-label="Table of contents">
+        <ul class="space-y-3">
+          
+        <li>
+          <a
+            href="#what-is-the-stripe-customer-portal"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is the Stripe Customer Portal?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-is-a-custom-or-embedded-billing-portal"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is a custom or embedded billing portal?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#stripe-customer-portal-vs-custom-billing-portal"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Stripe Customer Portal vs custom billing portal
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#when-should-a-saas-business-use-the-hosted-customer-portal"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            When should a SaaS business use the hosted Customer Portal?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#when-is-a-custom-billing-portal-worth-building"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            When is a custom billing portal worth building?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#can-you-use-both-approaches-together"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Can you use both approaches together?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-security-considerations-matter"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What security considerations matter?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#how-do-you-keep-subscriptions-synchronised"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            How do you keep subscriptions synchronised?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#how-much-does-a-custom-billing-portal-cost"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            How much does a custom billing portal cost?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#frequently-asked-questions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Frequently asked questions
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#which-billing-portal-would-i-choose"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Which billing portal would I choose?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#need-help-integrating-stripe-subscriptions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Need help integrating Stripe subscriptions?
+          </a>
+        </li>
+      
+        </ul>
+      </nav>
+    </div>
+  
+            </div>
+          
+
+      <!-- Article layout -->
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Desktop sidebar -->
+
+        <aside
+          class="hidden lg:block lg:col-span-3 sticky top-28 space-y-6 max-h-[calc(100vh-8rem)] overflow-y-auto"
+        >
+          
+    <div class="glass-card rounded-2xl p-5">
+      <p class="text-sm font-semibold text-white mb-4">
+        On this page
+      </p>
+
+      <nav aria-label="Table of contents">
+        <ul class="space-y-3">
+          
+        <li>
+          <a
+            href="#what-is-the-stripe-customer-portal"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is the Stripe Customer Portal?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-is-a-custom-or-embedded-billing-portal"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is a custom or embedded billing portal?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#stripe-customer-portal-vs-custom-billing-portal"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Stripe Customer Portal vs custom billing portal
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#when-should-a-saas-business-use-the-hosted-customer-portal"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            When should a SaaS business use the hosted Customer Portal?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#when-is-a-custom-billing-portal-worth-building"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            When is a custom billing portal worth building?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#can-you-use-both-approaches-together"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Can you use both approaches together?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-security-considerations-matter"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What security considerations matter?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#how-do-you-keep-subscriptions-synchronised"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            How do you keep subscriptions synchronised?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#how-much-does-a-custom-billing-portal-cost"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            How much does a custom billing portal cost?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#frequently-asked-questions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Frequently asked questions
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#which-billing-portal-would-i-choose"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Which billing portal would I choose?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#need-help-integrating-stripe-subscriptions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Need help integrating Stripe subscriptions?
+          </a>
+        </li>
+      
+        </ul>
+      </nav>
+    </div>
+  
+
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-sm font-semibold text-white mb-3">
+              Need development support?
+            </p>
+
+            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              I help businesses and digital agencies with Shopify
+              development, payments, custom integrations and
+              ongoing support.
+            </p>
+
+            <a
+              href="/#contact"
+              class="inline-flex items-center gap-2 text-sm text-indigo-300 hover:text-indigo-200 font-semibold"
+            >
+              Discuss your project
+
+              <i
+                aria-hidden="true"
+                data-lucide="arrow-right"
+                class="w-4 h-4"
+              ></i>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main article content -->
+
+        <div class="lg:col-span-9 min-w-0 max-w-4xl">
+          <div
+            class="section-shell gradient-border rounded-2xl p-5 sm:p-8 md:p-10"
+          >
+            <div class="blog-content">
+              <p>When you&#39;re building a subscription-based website or SaaS application, accepting recurring payments is only the beginning.</p>
+<p>Customers also need a way to manage their billing information, access invoices, change subscriptions and cancel their plans.</p>
+<p>One option is to use Stripe&#39;s prebuilt Customer Portal. Another is to create a custom billing area within your application, using Stripe&#39;s APIs to connect the interface to your payment and subscription records.</p>
+<p>For many subscription businesses, I would start with Stripe&#39;s hosted portal and build a custom dashboard only where there is a genuine business requirement. In some cases, a combination of both approaches makes more sense.</p>
+<h2 id="what-is-the-stripe-customer-portal" class="scroll-mt-2">What is the Stripe Customer Portal?</h2>
+<p>The Stripe Customer Portal is a payment account management interface hosted by Stripe.</p>
+<p>You can configure which billing features are available to customers, and your application&#39;s backend can create a temporary portal session for an authenticated customer.</p>
+<p>Depending on the subscription setup and portal configuration, customers may be able to:</p>
+<ul>
+<li>Update their payment methods and billing details.</li>
+<li>View and download invoices.</li>
+<li>Change eligible subscription plans.</li>
+<li>Cancel or manage their subscriptions in accordance with the configured options.</li>
+</ul>
+<p>Stripe provides the interface, while your development team needs to connect customers in your application to their corresponding Stripe records.</p>
+<p>For available configuration options and subscription limitations, see <a href="https://docs.stripe.com/customer-management">Stripe&#39;s Customer Portal documentation</a>.</p>
+<h2 id="what-is-a-custom-or-embedded-billing-portal" class="scroll-mt-2">What is a custom or embedded billing portal?</h2>
+<p>A custom billing portal is usually a billing dashboard built as part of your own website or SaaS application.</p>
+<p>Instead of redirecting customers to Stripe for every billing action, your application displays relevant account information and calls Stripe&#39;s APIs from your backend when customers need to manage their subscriptions.</p>
+<p>For example, a project management SaaS platform might display the customer&#39;s current plan, available seats, renewal date and recent invoices alongside its existing workspace settings.</p>
+<p>The distinction is important: a custom in-app billing dashboard is not the same as embedding Stripe&#39;s hosted Customer Portal in an iframe. I would not assume the hosted portal can be embedded as a complete native dashboard. A custom experience needs an appropriate API integration and supported Stripe interfaces for sensitive payment details.</p>
+<h2 id="stripe-customer-portal-vs-custom-billing-portal" class="scroll-mt-2">Stripe Customer Portal vs custom billing portal</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Stripe Customer Portal</th>
+<th>Custom billing portal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Customer interface</td>
+<td>Stripe-hosted</td>
+<td>Built into your application</td>
+</tr>
+<tr>
+<td>Branding</td>
+<td>Configurable</td>
+<td>Controlled by your development team</td>
+</tr>
+<tr>
+<td>Standard billing actions</td>
+<td>Prebuilt, where supported</td>
+<td>Must be integrated and tested</td>
+</tr>
+<tr>
+<td>Custom business rules</td>
+<td>Limited to supported configuration</td>
+<td>Can be implemented in your backend</td>
+</tr>
+<tr>
+<td>Application-specific account data</td>
+<td>Separate from the portal</td>
+<td>Can appear alongside billing information</td>
+</tr>
+<tr>
+<td>Development effort</td>
+<td>Usually lower</td>
+<td>Usually higher</td>
+</tr>
+<tr>
+<td>Maintenance responsibility</td>
+<td>More handled by Stripe</td>
+<td>More handled by your team</td>
+</tr>
+</tbody></table>
+<p>The hosted portal is not necessarily inferior because it is less customisable. For common subscription management tasks, it may be exactly what the business needs.</p>
+<p>Equally, a more bespoke interface can provide real value when billing is closely connected to the rest of the application.</p>
+<h2 id="when-should-a-saas-business-use-the-hosted-customer-portal" class="scroll-mt-2">When should a SaaS business use the hosted Customer Portal?</h2>
+<p>For an early-stage or relatively straightforward subscription product, I would generally recommend the hosted portal.</p>
+<p>Consider a SaaS application with a free plan, a monthly paid plan and standard cancellation rules. It may not need a complete billing management system built from scratch.</p>
+<p>The application can display the user&#39;s current plan and provide a Manage billing button that opens a Stripe portal session.</p>
+<p>This approach keeps the development effort focused on the product&#39;s core functionality rather than recreating a billing interface that already exists.</p>
+<p>It is also useful for businesses with limited internal development resources, where the ongoing cost of maintaining custom subscription controls needs to be kept realistic.</p>
+<p>However, not every subscription can be changed in the hosted portal. Stripe documents limitations for certain configurations, such as some subscriptions with multiple products or usage-based billing. Check the account&#39;s actual product and pricing structure before assuming all actions will be available.</p>
+<h2 id="when-is-a-custom-billing-portal-worth-building" class="scroll-mt-2">When is a custom billing portal worth building?</h2>
+<p>A custom portal makes more sense when the business needs to expose functionality that is specific to its product rather than standard billing management.</p>
+<p>Some examples include:</p>
+<ul>
+<li>Showing a customer&#39;s subscription alongside account usage or remaining allowances.</li>
+<li>Restricting subscription changes to authorised workspace administrators.</li>
+<li>Managing application-specific entitlements or complicated seat allocation rules.</li>
+<li>Supporting approval workflows before a team can change its plan.</li>
+<li>Combining account information from Stripe with data from an existing CRM or internal system.</li>
+</ul>
+<p>The business benefit here is greater than visual consistency alone. A custom portal can help connect payment management to the way customers actually use the product.</p>
+<p>If the only requirement is to change the colour of a billing page or match the website&#39;s branding more closely, I would be cautious about recommending a full custom implementation.</p>
+<h2 id="can-you-use-both-approaches-together" class="scroll-mt-2">Can you use both approaches together?</h2>
+<p>Yes, and it is often the approach I would consider for a more involved SaaS product.</p>
+<p>Your application can provide a custom account dashboard showing relevant billing context, such as the current plan and renewal information, while using the hosted portal for tasks it already supports.</p>
+<p>A typical flow might look like this:</p>
+<ol>
+<li>The customer opens their account settings.</li>
+<li>Your backend retrieves the subscription information they are authorised to view.</li>
+<li>The application displays plan details, account usage and relevant options.</li>
+<li>The customer selects Manage billing to open a new Stripe portal session.</li>
+<li>Stripe handles the available billing action, and your application synchronises the resulting changes.</li>
+</ol>
+<p>You retain control over the customer experience within your product without maintaining every billing control yourself.</p>
+<p>The same architectural principle applies to payment collection. You do not necessarily need a lower-level payments API simply because you want a custom interface. My <a href="/blog/stripe-checkout-sessions-vs-payment-intents.html">Checkout Sessions vs Payment Intents comparison</a> explains how that choice works before a customer becomes a subscriber.</p>
+<h2 id="what-security-considerations-matter" class="scroll-mt-2">What security considerations matter?</h2>
+<p>A billing portal deals with sensitive account and subscription information, so access control is a fundamental part of the implementation.</p>
+<p>When creating a hosted portal session, your backend should authenticate the current user, establish which customer account they are authorised to manage and retrieve the associated Stripe customer ID from a trusted record.</p>
+<p>Do not trust a Stripe customer ID supplied by the frontend as proof that the user owns that customer account.</p>
+<p>With a custom portal, apply the same checks to every billing endpoint. For multi-user SaaS applications, distinguish between users who can view billing information and users authorised to change payment or subscription arrangements.</p>
+<p>Keep secret Stripe API keys on the backend. If users need to update their payment methods inside a custom interface, use an appropriate Stripe-supported payment details collection flow instead of sending raw card numbers through your own server.</p>
+<p>Stripe&#39;s <a href="https://docs.stripe.com/customer-management/integrate-customer-portal">guide to integrating the customer portal through the API</a> explains session creation and authentication considerations.</p>
+<h2 id="how-do-you-keep-subscriptions-synchronised" class="scroll-mt-2">How do you keep subscriptions synchronised?</h2>
+<p>Whether you use a hosted portal or a custom dashboard, your application must remain aware of changes to subscription status.</p>
+<p>A user might cancel a plan, switch to another eligible plan or encounter a failed payment.</p>
+<p>Depending on the product, you may need to update access permissions, scheduled cancellation dates, account allowances or internal billing records.</p>
+<p>I would use verified webhook events to synchronise Stripe changes with the application&#39;s database. Relevant events may include <code>customer.subscription.updated</code>, <code>customer.subscription.deleted</code>, <code>invoice.paid</code> and <code>invoice.payment_failed</code>.</p>
+<p>The exact response should depend on the business rules and the state of the subscription. For example, a cancellation scheduled for the end of a billing period should not necessarily remove access immediately.</p>
+<p>Design the integration to handle duplicate or out-of-order events. A reconciliation process can also help recover records if an event is missed or delayed.</p>
+<h2 id="how-much-does-a-custom-billing-portal-cost" class="scroll-mt-2">How much does a custom billing portal cost?</h2>
+<p>The development cost depends heavily on what functionality already exists in the application.</p>
+<p>Connecting the hosted Customer Portal to an existing authenticated SaaS application may require relatively modest development compared with building a complete custom billing dashboard.</p>
+<p>A custom portal could involve frontend work, API integrations, permissions, subscription change logic, error handling, testing and ongoing maintenance.</p>
+<p>Before commissioning a custom billing portal, I would define the actions customers need and identify which ones Stripe already supports. That makes it easier to estimate the work without paying to reproduce unnecessary functionality.</p>
+<p>For broader estimates involving hosted checkout, recurring billing and more complex payment infrastructure, see my guide on <a href="/blog/stripe-integration-cost-uk.html">how much a Stripe integration costs in the UK</a>.</p>
+<h2 id="frequently-asked-questions" class="scroll-mt-2">Frequently asked questions</h2>
+<h3>Can I embed the Stripe Customer Portal into my website?</h3>
+<p>The standard Stripe Customer Portal is a hosted experience accessed through a portal session. For a billing dashboard that lives directly inside your application, consider building the relevant account interface using Stripe&#39;s supported APIs and payment components.</p>
+<h3>Is the Customer Portal the same as Stripe Checkout?</h3>
+<p>No. Checkout helps customers complete purchases or begin subscriptions. The Customer Portal allows existing customers to manage eligible billing actions afterwards. For more on the purchase experience, see <a href="/blog/stripe-checkout-vs-embedded-checkout.html">Stripe Checkout vs Embedded Checkout</a>.</p>
+<h3>Does a custom billing portal replace Stripe Billing?</h3>
+<p>No. Your own interface can manage subscriptions through Stripe Billing while Stripe continues to handle the underlying subscription and invoice functionality.</p>
+<h3>Do I need webhooks if I use the hosted portal?</h3>
+<p>If your application relies on subscription status to grant access or update internal records, you need a reliable way to synchronise changes. Verified webhooks are an important part of that architecture.</p>
+<h2 id="which-billing-portal-would-i-choose" class="scroll-mt-2">Which billing portal would I choose?</h2>
+<p>For a new SaaS product with standard billing requirements, I would start with the hosted Stripe Customer Portal.</p>
+<p>If the application needs to display custom account information, I would consider combining an in-app billing summary with the hosted portal.</p>
+<p>A fully custom dashboard makes sense when there are specific billing workflows or account management requirements that cannot be adequately supported through the hosted experience.</p>
+<p>The objective is not to make the payment system as bespoke as possible. It is to give customers a reliable and understandable way to manage their accounts while keeping the complexity proportionate to the business.</p>
+<h2 id="need-help-integrating-stripe-subscriptions" class="scroll-mt-2">Need help integrating Stripe subscriptions?</h2>
+<p>I help businesses connect Stripe subscriptions, checkout and billing functionality to custom websites and SaaS applications, including payment state, customer accounts and webhook handling.</p>
+<p>If you need to introduce recurring billing or improve an existing subscription integration, explore my <a href="/services/stripe-integration/">Stripe integration development services</a> or <a href="/#contact">get in touch to discuss your project</a>.</p>
+
+            </div>
+          </div>
+
+          <!-- Article enquiry CTA -->
+
+          <div class="mt-10 section-shell rounded-2xl p-6 md:p-8">
+            <p
+              class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-3"
+            >
+              Development support
+            </p>
+
+            <h2 class="text-2xl font-bold mb-3">
+              Have a similar technical challenge?
+            </h2>
+
+            <p class="text-gray-400 leading-relaxed mb-6">
+              Whether you need custom Shopify functionality,
+              a payment integration or additional capacity for
+              your agency, get in touch to discuss your requirements.
+            </p>
+
+            <a
+              href="/#contact"
+              class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-5 py-3 rounded-lg font-bold transition"
+            >
+              Discuss your project
+
+              <i
+                aria-hidden="true"
+                data-lucide="arrow-right"
+                class="w-5 h-5"
+              ></i>
+            </a>
+          </div>
+
+          <!-- Back to blog -->
+
+          <div class="mt-8">
+            <a
+              href="/blog/"
+              class="inline-flex items-center gap-2 text-indigo-300 hover:text-indigo-200 font-semibold"
+            >
+              <i
+                data-lucide="arrow-left"
+                class="w-4 h-4"
+                aria-hidden="true"
+              ></i>
+
+              Back to all articles
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main> <footer class="bg-gray-950/40 py-10 px-6 text-gray-400 border-t border-white/5">
+  <div
+    class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5"
+  >
+    <div>
+      <p class="text-white font-semibold">Hamza Mohammed</p>
+      <p class="text-sm mt-1">
+        Freelance Shopify &amp; ecommerce developer · London, UK
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-5 text-sm">
+      <a class="hover:text-white" href="/services/">Services</a
+      ><a class="hover:text-white" href="/#agency">Agency support</a
+      ><a class="hover:text-white" href="/blog/">Blog</a
+      ><a class="hover:text-white" href="/#contact">Contact</a>
+    </div>
+    <p class="text-sm">© 2026 Hamza Mohammed</p>
+  </div>
+</footer>
+ <script src="/js/site.js"></script>
+  </body>
+</html>

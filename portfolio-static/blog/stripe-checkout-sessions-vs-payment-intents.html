@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WGFFP9RF"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+
+    
+  
+    <title>Stripe Checkout Sessions vs Payment Intents: Which API Should You Use? | Hamza Mohammed</title>
+
+    <meta name="description" content="Compare Stripe Checkout Sessions and Payment Intents for hosted, embedded and custom checkout. Understand development effort, flexibility and when to use each API." />
+    <meta name="author" content="Hamza Mohammed" />
+
+    <link rel="canonical" href="https://hamzamohammed.com/blog/stripe-checkout-sessions-vs-payment-intents.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hamzamohammed.com/blog/stripe-checkout-sessions-vs-payment-intents.html" />
+    <meta property="og:title" content="Stripe Checkout Sessions vs Payment Intents: Which API Should You Use? | Hamza Mohammed" />
+    <meta property="og:description" content="Compare Stripe Checkout Sessions and Payment Intents for hosted, embedded and custom checkout. Understand development effort, flexibility and when to use each API." />
+    <meta property="og:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://hamzamohammed.com/blog/stripe-checkout-sessions-vs-payment-intents.html" />
+    <meta name="twitter:title" content="Stripe Checkout Sessions vs Payment Intents: Which API Should You Use? | Hamza Mohammed" />
+    <meta name="twitter:description" content="Compare Stripe Checkout Sessions and Payment Intents for hosted, embedded and custom checkout. Understand development effort, flexibility and when to use each API." />
+    <meta name="twitter:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+  
+
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Stripe Checkout Sessions vs Payment Intents: Which API Should You Use?",
+  "description": "Compare Stripe Checkout Sessions and Payment Intents for hosted, embedded and custom checkout. Understand development effort, flexibility and when to use each API.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Person",
+    "name": "Hamza Mohammed",
+    "url": "https://hamzamohammed.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Hamza Mohammed"
+  },
+  "mainEntityOfPage": "https://hamzamohammed.com/blog/stripe-checkout-sessions-vs-payment-intents.html",
+  "image": "https://hamzamohammed.com/assets/HamzaM.webp"
+}
+  </script>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicon-branded-h-dot.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#020617" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
+    >
+      Skip to content
+    </a>
+
+    <nav
+  class="fixed top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-950/90 to-gray-950/50 backdrop-blur z-50 border-b border-white/5"
+>
+  <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+    <a class="text-lg sm:text-xl font-bold tracking-tight" href="/"
+      >Hamza<span class="text-indigo-400">.</span> Mohammed</a
+    >
+    <ul class="hidden lg:flex items-center gap-6 text-gray-300">
+      <li><a class="hover:text-white" href="/#projects">Work</a></li>
+      <li><a class="hover:text-white" href="/services/">Services</a></li>
+      <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+      <li><a class="hover:text-white" href="/#about">About</a></li>
+      <li>
+        <a class="hover:text-white" href="/blog/">Blog</a>
+      </li>
+      <li>
+        <a
+          class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          href="/#contact"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+    <button
+      aria-controls="nav-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+      class="lg:hidden text-gray-300 hover:text-white focus:outline-none"
+      id="menu-toggle"
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewbox="0 0 24 24"
+      >
+        <path
+          d="M4 6h16M4 12h16M4 18h16"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        ></path>
+      </svg>
+    </button>
+  </div>
+  <div
+    class="hidden lg:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
+    id="nav-menu"
+  >
+    <ul class="flex flex-col px-6 py-6 space-y-4 text-gray-300">
+      <li><a class="block hover:text-white" href="/#projects">Work</a></li>
+      <li>
+        <a class="block hover:text-white" href="/#services">Services</a>
+      </li>
+      <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+      <li><a class="block hover:text-white" href="/#about">About</a></li>
+      <li>
+        <a class="block hover:text-white" href="/blog/">Blog</a>
+      </li>
+      <li>
+        <a
+          class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          href="/#contact"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>
+ <main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
+    <article class="max-w-7xl mx-auto">
+
+      <!-- Breadcrumbs -->
+
+      <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li>
+            <a href="/" class="hover:text-white">Home</a>
+          </li>
+
+          <li aria-hidden="true">
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            ></i>
+          </li>
+
+          <li>
+            <a href="/blog/" class="hover:text-white">Blog</a>
+          </li>
+
+          <li aria-hidden="true">
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            ></i>
+          </li>
+
+          <li>
+            <span class="text-white" aria-current="page">
+              Stripe Checkout Sessions vs Payment Intents: Which API Should You Use?
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Article header -->
+
+      <header class="mb-10 md:mb-14 max-w-4xl">
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500/15 text-indigo-200 border border-indigo-400/20 rounded-full text-sm mb-6"
+        >
+          Payment Integrations
+        </span>
+
+        <h1
+          class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-6"
+        >
+          Stripe Checkout Sessions vs Payment Intents: Which API Should You Use?
+        </h1>
+
+        <p
+          class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mb-6"
+        >
+          Compare Stripe Checkout Sessions and Payment Intents for hosted, embedded and custom checkout. Understand development effort, flexibility and when to use each API.
+        </p>
+
+        <!-- Author information -->
+
+        <div class="flex flex-wrap items-center gap-3 text-sm text-gray-400">
+          <a
+            href="/#about"
+            class="inline-flex items-center gap-2 hover:text-white transition"
+          >
+            <img
+              src="/assets/HamzaM.webp"
+              alt=""
+              width="32"
+              height="32"
+              class="w-8 h-8 rounded-full object-cover"
+            />
+
+            By Hamza Mohammed
+          </a>
+
+          <span>•</span>
+
+          <time datetime="2026-12-22">
+            22 December 2026
+          </time>
+
+          <span>•</span>
+
+          <span>7 min read</span>
+        </div>
+      </header>
+
+      <!-- Mobile table of contents -->
+
+      
+            <div class="lg:hidden mb-8">
+              
+    <div class="glass-card rounded-2xl p-5">
+      <p class="text-sm font-semibold text-white mb-4">
+        On this page
+      </p>
+
+      <nav aria-label="Table of contents">
+        <ul class="space-y-3">
+          
+        <li>
+          <a
+            href="#what-is-the-difference-between-checkout-sessions-and-payment-intents"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is the difference between Checkout Sessions and Payment Intents?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#can-you-use-checkout-sessions-for-embedded-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Can you use Checkout Sessions for embedded checkout?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#when-should-you-use-checkout-sessions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            When should you use Checkout Sessions?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#when-does-the-payment-intents-api-make-sense"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            When does the Payment Intents API make sense?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#does-the-api-choice-affect-conversion"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Does the API choice affect conversion?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-happens-after-the-payment"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What happens after the payment?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#which-approach-is-easier-to-maintain"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Which approach is easier to maintain?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#frequently-asked-questions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Frequently asked questions
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#which-stripe-api-would-i-choose"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Which Stripe API would I choose?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#need-help-designing-a-stripe-integration"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Need help designing a Stripe integration?
+          </a>
+        </li>
+      
+        </ul>
+      </nav>
+    </div>
+  
+            </div>
+          
+
+      <!-- Article layout -->
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Desktop sidebar -->
+
+        <aside
+          class="hidden lg:block lg:col-span-3 sticky top-28 space-y-6 max-h-[calc(100vh-8rem)] overflow-y-auto"
+        >
+          
+    <div class="glass-card rounded-2xl p-5">
+      <p class="text-sm font-semibold text-white mb-4">
+        On this page
+      </p>
+
+      <nav aria-label="Table of contents">
+        <ul class="space-y-3">
+          
+        <li>
+          <a
+            href="#what-is-the-difference-between-checkout-sessions-and-payment-intents"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is the difference between Checkout Sessions and Payment Intents?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#can-you-use-checkout-sessions-for-embedded-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Can you use Checkout Sessions for embedded checkout?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#when-should-you-use-checkout-sessions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            When should you use Checkout Sessions?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#when-does-the-payment-intents-api-make-sense"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            When does the Payment Intents API make sense?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#does-the-api-choice-affect-conversion"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Does the API choice affect conversion?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-happens-after-the-payment"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What happens after the payment?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#which-approach-is-easier-to-maintain"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Which approach is easier to maintain?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#frequently-asked-questions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Frequently asked questions
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#which-stripe-api-would-i-choose"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Which Stripe API would I choose?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#need-help-designing-a-stripe-integration"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Need help designing a Stripe integration?
+          </a>
+        </li>
+      
+        </ul>
+      </nav>
+    </div>
+  
+
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-sm font-semibold text-white mb-3">
+              Need development support?
+            </p>
+
+            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              I help businesses and digital agencies with Shopify
+              development, payments, custom integrations and
+              ongoing support.
+            </p>
+
+            <a
+              href="/#contact"
+              class="inline-flex items-center gap-2 text-sm text-indigo-300 hover:text-indigo-200 font-semibold"
+            >
+              Discuss your project
+
+              <i
+                aria-hidden="true"
+                data-lucide="arrow-right"
+                class="w-4 h-4"
+              ></i>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main article content -->
+
+        <div class="lg:col-span-9 min-w-0 max-w-4xl">
+          <div
+            class="section-shell gradient-border rounded-2xl p-5 sm:p-8 md:p-10"
+          >
+            <div class="blog-content">
+              <p>If you&#39;re building a payment flow for an ecommerce website or SaaS application, one of the most important decisions is how much of the checkout process your application should manage.</p>
+<p>Stripe provides two approaches that are commonly compared: the Checkout Sessions API and the Payment Intents API. Both can be used to accept payments, but they operate at different levels.</p>
+<p>For most new integrations, I would start with Checkout Sessions, even if the checkout needs to be embedded inside your own website. Payment Intents becomes more attractive when you need to own the surrounding payment flow and have specific requirements that justify the extra development work.</p>
+<h2 id="what-is-the-difference-between-checkout-sessions-and-payment-intents" class="scroll-mt-2">What is the difference between Checkout Sessions and Payment Intents?</h2>
+<p>A Checkout Session represents the broader purchasing journey. It can describe what a customer is buying, their payment options and how checkout should be handled.</p>
+<p>A PaymentIntent focuses on collecting a particular payment amount and tracking the progress of that payment, including authentication and payment confirmation.</p>
+<p>The distinction matters because the process of accepting a payment is not necessarily the same as building a complete checkout.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Checkout Sessions</th>
+<th>Payment Intents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hosted payment page</td>
+<td>Available</td>
+<td>Not provided by the API itself</td>
+</tr>
+<tr>
+<td>Embedded payment experience</td>
+<td>Available</td>
+<td>Available through Stripe Elements</td>
+</tr>
+<tr>
+<td>Custom checkout interface</td>
+<td>Available through Elements</td>
+<td>Available through Elements</td>
+</tr>
+<tr>
+<td>Products and itemised checkout</td>
+<td>Built-in support</td>
+<td>Managed by your application</td>
+</tr>
+<tr>
+<td>Discounts and shipping</td>
+<td>Built-in support in suitable configurations</td>
+<td>Additional implementation</td>
+</tr>
+<tr>
+<td>Tax calculation</td>
+<td>Stripe Tax integration available</td>
+<td>Separate Tax API integration</td>
+</tr>
+<tr>
+<td>Subscription creation</td>
+<td>Supported through Checkout</td>
+<td>Requires a separate Billing integration</td>
+</tr>
+<tr>
+<td>Development and maintenance</td>
+<td>Usually lower</td>
+<td>Usually higher</td>
+</tr>
+</tbody></table>
+<p>Stripe&#39;s <a href="https://docs.stripe.com/payments/checkout-sessions-and-payment-intents-comparison">official comparison of Checkout Sessions and Payment Intents</a> recommends Checkout Sessions for most integrations. That does not mean every Checkout integration has to use Stripe&#39;s hosted page.</p>
+<h2 id="can-you-use-checkout-sessions-for-embedded-checkout" class="scroll-mt-2">Can you use Checkout Sessions for embedded checkout?</h2>
+<p>Yes. One of the misconceptions I see around payment architecture is that Checkout Sessions automatically means redirecting customers away from your website.</p>
+<p>The API can support different payment interfaces, including a prebuilt checkout experience and more customised integrations using Stripe Elements.</p>
+<p>For a business that wants customers to complete payment within its website or application, Checkout Sessions with an embedded interface is often a practical starting point.</p>
+<p>The important distinction is between the <strong>checkout interface</strong> and the <strong>API that manages the checkout</strong>. You can have a custom-looking payment experience without choosing the lower-level Payment Intents API.</p>
+<p>If your main concern is whether to redirect customers to a payment page or keep the checkout within your site, I&#39;ve explored the user experience and conversion implications in my <a href="/blog/stripe-checkout-vs-embedded-checkout.html">Stripe Checkout vs Embedded Checkout comparison</a>.</p>
+<h2 id="when-should-you-use-checkout-sessions" class="scroll-mt-2">When should you use Checkout Sessions?</h2>
+<p>I would consider Checkout Sessions first when the business needs a reasonably conventional purchasing journey, such as an online store accepting one-off payments or a SaaS product selling monthly subscriptions.</p>
+<p>For example, imagine a custom ecommerce website where customers add products to a cart, enter delivery information and complete payment.</p>
+<p>A backend integration could validate the basket, create a Checkout Session and associate it with an order in the application&#39;s database. Stripe can provide much of the checkout functionality without requiring the development team to recreate it.</p>
+<p>Checkout Sessions is particularly useful when you want to:</p>
+<ul>
+<li>Reduce the amount of payment-related logic in your codebase.</li>
+<li>Support a conventional purchasing journey with products, discounts or shipping.</li>
+<li>Offer recurring subscription checkout through Stripe Billing.</li>
+<li>Integrate relevant tax and local payment options without building everything from scratch.</li>
+<li>Launch a reliable payment flow before investing in more specialised functionality.</li>
+</ul>
+<p>You still need backend validation, appropriate error handling and payment confirmation. A prebuilt checkout is not the same as a complete order management system.</p>
+<h2 id="when-does-the-payment-intents-api-make-sense" class="scroll-mt-2">When does the Payment Intents API make sense?</h2>
+<p>The Payment Intents API is useful when your own application needs greater responsibility for the payment lifecycle and surrounding checkout state.</p>
+<p>A good example would be an existing order management platform that already calculates its own prices, discounts and tax, and has a specialised payment workflow which cannot be adequately represented using Checkout Sessions.</p>
+<p>Payment Intents lets you focus on collecting and managing the payment while your application handles the surrounding business logic.</p>
+<p>That flexibility comes with a cost. Your development team will need to maintain more parts of the integration, including the relationship between the payment and order, changes to the final total, retries and error recovery.</p>
+<p>I would not select Payment Intents purely because a client asks for a custom design. Stripe Elements can also be used with Checkout Sessions, so the requirement should be a meaningful difference in how the payment flow needs to behave.</p>
+<h2 id="does-the-api-choice-affect-conversion" class="scroll-mt-2">Does the API choice affect conversion?</h2>
+<p>Neither API automatically produces a better conversion rate.</p>
+<p>Customers are more likely to notice the experience of completing payment than which API your backend uses.</p>
+<p>A poorly implemented custom checkout can introduce slow loading, confusing errors or missing payment options. A well-designed checkout using a higher-level API can be more effective simply because it avoids unnecessary complexity.</p>
+<p>If the business wants to improve conversion, first identify what is actually preventing customers from completing purchases. That may be unexpected delivery charges, a difficult mobile experience or a payment failure that the existing application does not handle properly.</p>
+<p>Changing APIs without identifying the problem could introduce development costs without improving the checkout experience.</p>
+<h2 id="what-happens-after-the-payment" class="scroll-mt-2">What happens after the payment?</h2>
+<p>This is where both approaches require careful integration.</p>
+<p>Creating a Checkout Session or PaymentIntent is only part of the work. Your application needs to determine when the customer has successfully paid and what should happen next.</p>
+<p>For an ecommerce store, that might involve updating an order and starting fulfilment. For a SaaS application, it could mean granting access to paid functionality.</p>
+<p>I would normally design the integration around verified Stripe webhook events and durable application records.</p>
+<p>With Checkout Sessions, the relevant events may include <code>checkout.session.completed</code> and, for delayed payment methods, <code>checkout.session.async_payment_succeeded</code>. A Payment Intents-based flow may use <code>payment_intent.succeeded</code>. The exact events depend on your payment methods and fulfilment requirements.</p>
+<p>Do not assume that a completed Checkout Session always means a delayed payment has settled, or that a customer reaching a success page proves payment succeeded.</p>
+<p>Make webhook handlers safe to retry, verify event signatures and prevent duplicate fulfilment. See <a href="https://docs.stripe.com/checkout/fulfillment">Stripe&#39;s fulfilment guide</a> for implementation considerations.</p>
+<h2 id="which-approach-is-easier-to-maintain" class="scroll-mt-2">Which approach is easier to maintain?</h2>
+<p>For most projects, Checkout Sessions should require less ongoing work because more of the checkout behaviour is managed through Stripe&#39;s supported functionality.</p>
+<p>With Payment Intents, the application is responsible for more of its own purchasing logic. Changes to pricing, promotional rules or order state may require custom development across several parts of the system.</p>
+<p>That is not necessarily a disadvantage if the business genuinely needs that control. However, it should be considered when budgeting for the integration rather than treated as a one-off decision.</p>
+<p>My guide to <a href="/blog/stripe-integration-cost-uk.html">Stripe integration costs in the UK</a> explains how the scope of a payment integration can affect development and maintenance costs.</p>
+<h2 id="frequently-asked-questions" class="scroll-mt-2">Frequently asked questions</h2>
+<h3>Can Stripe Elements be used without Payment Intents?</h3>
+<p>Stripe Elements can be integrated using Checkout Sessions or Payment Intents. The correct setup and available features depend on the selected API and UI configuration.</p>
+<h3>Is Payment Intents better for subscriptions?</h3>
+<p>Not necessarily. Checkout Sessions supports subscription checkout through Stripe Billing. A PaymentIntent on its own does not create or manage a subscription.</p>
+<p>If you need customers to manage their subscriptions after purchasing, consider the options in my <a href="/blog/stripe-customer-portal-vs-custom-billing-portal.html">Stripe Customer Portal vs custom billing portal guide</a>.</p>
+<h3>Can customers remain on my website with either API?</h3>
+<p>Both approaches can support an embedded payment experience. However, some payment methods and authentication flows may require customers to interact with an external service or complete a redirect.</p>
+<h3>Should I migrate an existing Payment Intents integration?</h3>
+<p>Not automatically. If the existing integration is reliable and meets the business requirements, a migration needs a clear benefit. For new functionality, assess whether Checkout Sessions can reduce implementation and maintenance work.</p>
+<h2 id="which-stripe-api-would-i-choose" class="scroll-mt-2">Which Stripe API would I choose?</h2>
+<p>For most new ecommerce and SaaS integrations, I would evaluate Checkout Sessions first.</p>
+<p>If the project requires more control over the customer interface, I would explore the supported embedded and Elements-based approaches before choosing Payment Intents.</p>
+<p>The lower-level API is a reasonable choice where the business has a concrete requirement to control the surrounding payment lifecycle. It should not be selected simply because it offers more flexibility on paper.</p>
+<h2 id="need-help-designing-a-stripe-integration" class="scroll-mt-2">Need help designing a Stripe integration?</h2>
+<p>I work with businesses and digital agencies on payment functionality for custom websites and applications, including checkout, subscriptions, webhook handling and integrations with existing backend systems.</p>
+<p>If you&#39;re deciding between these APIs or encountering issues with an existing checkout, you can explore my <a href="/services/stripe-integration/">Stripe integration development services</a> or <a href="/#contact">get in touch to discuss your requirements</a>.</p>
+
+            </div>
+          </div>
+
+          <!-- Article enquiry CTA -->
+
+          <div class="mt-10 section-shell rounded-2xl p-6 md:p-8">
+            <p
+              class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-3"
+            >
+              Development support
+            </p>
+
+            <h2 class="text-2xl font-bold mb-3">
+              Have a similar technical challenge?
+            </h2>
+
+            <p class="text-gray-400 leading-relaxed mb-6">
+              Whether you need custom Shopify functionality,
+              a payment integration or additional capacity for
+              your agency, get in touch to discuss your requirements.
+            </p>
+
+            <a
+              href="/#contact"
+              class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-5 py-3 rounded-lg font-bold transition"
+            >
+              Discuss your project
+
+              <i
+                aria-hidden="true"
+                data-lucide="arrow-right"
+                class="w-5 h-5"
+              ></i>
+            </a>
+          </div>
+
+          <!-- Back to blog -->
+
+          <div class="mt-8">
+            <a
+              href="/blog/"
+              class="inline-flex items-center gap-2 text-indigo-300 hover:text-indigo-200 font-semibold"
+            >
+              <i
+                data-lucide="arrow-left"
+                class="w-4 h-4"
+                aria-hidden="true"
+              ></i>
+
+              Back to all articles
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main> <footer class="bg-gray-950/40 py-10 px-6 text-gray-400 border-t border-white/5">
+  <div
+    class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5"
+  >
+    <div>
+      <p class="text-white font-semibold">Hamza Mohammed</p>
+      <p class="text-sm mt-1">
+        Freelance Shopify &amp; ecommerce developer · London, UK
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-5 text-sm">
+      <a class="hover:text-white" href="/services/">Services</a
+      ><a class="hover:text-white" href="/#agency">Agency support</a
+      ><a class="hover:text-white" href="/blog/">Blog</a
+      ><a class="hover:text-white" href="/#contact">Contact</a>
+    </div>
+    <p class="text-sm">© 2026 Hamza Mohammed</p>
+  </div>
+</footer>
+ <script src="/js/site.js"></script>
+  </body>
+</html>
