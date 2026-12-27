@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WGFFP9RF"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+
+    
+  
+    <title>Hosted vs Embedded Checkout: Security and PCI Compliance | Hamza Mohammed</title>
+
+    <meta name="description" content="Understand the security trade-offs of hosted and embedded payment forms, PCI DSS responsibilities, payment page scripts and secure Stripe integration practices." />
+    <meta name="author" content="Hamza Mohammed" />
+
+    <link rel="canonical" href="https://hamzamohammed.com/blog/hosted-vs-embedded-checkout-security.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hamzamohammed.com/blog/hosted-vs-embedded-checkout-security.html" />
+    <meta property="og:title" content="Hosted vs Embedded Checkout: Security and PCI Compliance | Hamza Mohammed" />
+    <meta property="og:description" content="Understand the security trade-offs of hosted and embedded payment forms, PCI DSS responsibilities, payment page scripts and secure Stripe integration practices." />
+    <meta property="og:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://hamzamohammed.com/blog/hosted-vs-embedded-checkout-security.html" />
+    <meta name="twitter:title" content="Hosted vs Embedded Checkout: Security and PCI Compliance | Hamza Mohammed" />
+    <meta name="twitter:description" content="Understand the security trade-offs of hosted and embedded payment forms, PCI DSS responsibilities, payment page scripts and secure Stripe integration practices." />
+    <meta name="twitter:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+  
+
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Hosted vs Embedded Checkout: Security and PCI Compliance",
+  "description": "Understand the security trade-offs of hosted and embedded payment forms, PCI DSS responsibilities, payment page scripts and secure Stripe integration practices.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "name": "Hamza Mohammed",
+    "url": "https://hamzamohammed.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Hamza Mohammed"
+  },
+  "mainEntityOfPage": "https://hamzamohammed.com/blog/hosted-vs-embedded-checkout-security.html",
+  "image": "https://hamzamohammed.com/assets/HamzaM.webp"
+}
+  </script>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicon-branded-h-dot.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#020617" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
+    >
+      Skip to content
+    </a>
+
+    <nav
+  class="fixed top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-950/90 to-gray-950/50 backdrop-blur z-50 border-b border-white/5"
+>
+  <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+    <a class="text-lg sm:text-xl font-bold tracking-tight" href="/"
+      >Hamza<span class="text-indigo-400">.</span> Mohammed</a
+    >
+    <ul class="hidden lg:flex items-center gap-6 text-gray-300">
+      <li><a class="hover:text-white" href="/#projects">Work</a></li>
+      <li><a class="hover:text-white" href="/services/">Services</a></li>
+      <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+      <li><a class="hover:text-white" href="/#about">About</a></li>
+      <li>
+        <a class="hover:text-white" href="/blog/">Blog</a>
+      </li>
+      <li>
+        <a
+          class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          href="/#contact"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+    <button
+      aria-controls="nav-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+      class="lg:hidden text-gray-300 hover:text-white focus:outline-none"
+      id="menu-toggle"
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewbox="0 0 24 24"
+      >
+        <path
+          d="M4 6h16M4 12h16M4 18h16"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        ></path>
+      </svg>
+    </button>
+  </div>
+  <div
+    class="hidden lg:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
+    id="nav-menu"
+  >
+    <ul class="flex flex-col px-6 py-6 space-y-4 text-gray-300">
+      <li><a class="block hover:text-white" href="/#projects">Work</a></li>
+      <li>
+        <a class="block hover:text-white" href="/#services">Services</a>
+      </li>
+      <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+      <li><a class="block hover:text-white" href="/#about">About</a></li>
+      <li>
+        <a class="block hover:text-white" href="/blog/">Blog</a>
+      </li>
+      <li>
+        <a
+          class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          href="/#contact"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>
+ <main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
+    <article class="max-w-7xl mx-auto">
+
+      <!-- Breadcrumbs -->
+
+      <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li>
+            <a href="/" class="hover:text-white">Home</a>
+          </li>
+
+          <li aria-hidden="true">
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            ></i>
+          </li>
+
+          <li>
+            <a href="/blog/" class="hover:text-white">Blog</a>
+          </li>
+
+          <li aria-hidden="true">
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            ></i>
+          </li>
+
+          <li>
+            <span class="text-white" aria-current="page">
+              Hosted vs Embedded Checkout: Security and PCI Compliance
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Article header -->
+
+      <header class="mb-10 md:mb-14 max-w-4xl">
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500/15 text-indigo-200 border border-indigo-400/20 rounded-full text-sm mb-6"
+        >
+          Payment Integrations
+        </span>
+
+        <h1
+          class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-6"
+        >
+          Hosted vs Embedded Checkout: Security and PCI Compliance
+        </h1>
+
+        <p
+          class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mb-6"
+        >
+          Understand the security trade-offs of hosted and embedded payment forms, PCI DSS responsibilities, payment page scripts and secure Stripe integration practices.
+        </p>
+
+        <!-- Author information -->
+
+        <div class="flex flex-wrap items-center gap-3 text-sm text-gray-400">
+          <a
+            href="/#about"
+            class="inline-flex items-center gap-2 hover:text-white transition"
+          >
+            <img
+              src="/assets/HamzaM.webp"
+              alt=""
+              width="32"
+              height="32"
+              class="w-8 h-8 rounded-full object-cover"
+            />
+
+            By Hamza Mohammed
+          </a>
+
+          <span>•</span>
+
+          <time datetime="2026-12-26">
+            26 December 2026
+          </time>
+
+          <span>•</span>
+
+          <span>10 min read</span>
+        </div>
+      </header>
+
+      <!-- Mobile table of contents -->
+
+      
+            <div class="lg:hidden mb-8">
+              
+    <div class="glass-card rounded-2xl p-5">
+      <p class="text-sm font-semibold text-white mb-4">
+        On this page
+      </p>
+
+      <nav aria-label="Table of contents">
+        <ul class="space-y-3">
+          
+        <li>
+          <a
+            href="#what-is-the-security-difference-between-hosted-and-embedded-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is the security difference between hosted and embedded checkout?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#is-hosted-checkout-more-secure-than-embedded-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Is hosted checkout more secure than embedded checkout?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-is-pci-dss-and-who-is-responsible-for-it"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is PCI DSS and who is responsible for it?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#do-hosted-and-embedded-checkout-have-different-pci-requirements"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Do hosted and embedded checkout have different PCI requirements?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#why-do-third-party-scripts-matter"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Why do third-party scripts matter?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#should-your-backend-ever-receive-raw-card-numbers"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Should your backend ever receive raw card numbers?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#how-should-payment-amounts-be-protected"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            How should payment amounts be protected?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#how-do-you-securely-confirm-successful-payments"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            How do you securely confirm successful payments?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-about-3d-secure-and-payment-authentication"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What about 3D Secure and payment authentication?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-should-businesses-check-before-launching-a-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What should businesses check before launching a checkout?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#frequently-asked-questions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Frequently asked questions
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#which-checkout-would-i-recommend"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Which checkout would I recommend?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#need-help-implementing-or-reviewing-your-stripe-integration"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Need help implementing or reviewing your Stripe integration?
+          </a>
+        </li>
+      
+        </ul>
+      </nav>
+    </div>
+  
+            </div>
+          
+
+      <!-- Article layout -->
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Desktop sidebar -->
+
+        <aside
+          class="hidden lg:block lg:col-span-3 sticky top-28 space-y-6 max-h-[calc(100vh-8rem)] overflow-y-auto"
+        >
+          
+    <div class="glass-card rounded-2xl p-5">
+      <p class="text-sm font-semibold text-white mb-4">
+        On this page
+      </p>
+
+      <nav aria-label="Table of contents">
+        <ul class="space-y-3">
+          
+        <li>
+          <a
+            href="#what-is-the-security-difference-between-hosted-and-embedded-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is the security difference between hosted and embedded checkout?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#is-hosted-checkout-more-secure-than-embedded-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Is hosted checkout more secure than embedded checkout?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-is-pci-dss-and-who-is-responsible-for-it"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What is PCI DSS and who is responsible for it?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#do-hosted-and-embedded-checkout-have-different-pci-requirements"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Do hosted and embedded checkout have different PCI requirements?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#why-do-third-party-scripts-matter"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Why do third-party scripts matter?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#should-your-backend-ever-receive-raw-card-numbers"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Should your backend ever receive raw card numbers?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#how-should-payment-amounts-be-protected"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            How should payment amounts be protected?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#how-do-you-securely-confirm-successful-payments"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            How do you securely confirm successful payments?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-about-3d-secure-and-payment-authentication"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What about 3D Secure and payment authentication?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#what-should-businesses-check-before-launching-a-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            What should businesses check before launching a checkout?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#frequently-asked-questions"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Frequently asked questions
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#which-checkout-would-i-recommend"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Which checkout would I recommend?
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#need-help-implementing-or-reviewing-your-stripe-integration"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Need help implementing or reviewing your Stripe integration?
+          </a>
+        </li>
+      
+        </ul>
+      </nav>
+    </div>
+  
+
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-sm font-semibold text-white mb-3">
+              Need development support?
+            </p>
+
+            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              I help businesses and digital agencies with Shopify
+              development, payments, custom integrations and
+              ongoing support.
+            </p>
+
+            <a
+              href="/#contact"
+              class="inline-flex items-center gap-2 text-sm text-indigo-300 hover:text-indigo-200 font-semibold"
+            >
+              Discuss your project
+
+              <i
+                aria-hidden="true"
+                data-lucide="arrow-right"
+                class="w-4 h-4"
+              ></i>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main article content -->
+
+        <div class="lg:col-span-9 min-w-0 max-w-4xl">
+          <div
+            class="section-shell gradient-border rounded-2xl p-5 sm:p-8 md:p-10"
+          >
+            <div class="blog-content">
+              <p>When businesses decide between a hosted payment page and an embedded checkout form, the discussion often focuses on branding and conversion. Security and compliance deserve just as much attention.</p>
+<p>A hosted checkout typically reduces how much of the payment page a business needs to run and protect itself. An embedded checkout can also be implemented securely, but the merchant&#39;s own page introduces additional security considerations.</p>
+<p>The important question is not simply where the customer enters their payment details. It is which systems collect sensitive information, which systems can influence the payment experience and how responsibilities are divided between the business and its payment provider.</p>
+<h2 id="what-is-the-security-difference-between-hosted-and-embedded-checkout" class="scroll-mt-2">What is the security difference between hosted and embedded checkout?</h2>
+<p>With hosted Stripe Checkout, the customer is redirected to a payment page delivered by Stripe. Stripe is responsible for operating the payment interface, while the merchant&#39;s application creates the relevant Checkout Session and handles the result.</p>
+<p>With an embedded Stripe checkout or an appropriately implemented Stripe Elements integration, the customer interacts with payment components inside the merchant&#39;s website. Sensitive card details can be collected by Stripe-controlled components without passing through the merchant&#39;s backend.</p>
+<p>Both approaches can reduce direct exposure to raw payment card data. The principal difference is that an embedded experience operates within a page controlled by the merchant, with its own frontend dependencies and surrounding content.</p>
+<table>
+<thead>
+<tr>
+<th>Security consideration</th>
+<th>Hosted payment page</th>
+<th>Embedded payment form</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Payment interface</td>
+<td>Delivered on the provider&#39;s payment page</td>
+<td>Provider-managed form or fields inside the merchant&#39;s page</td>
+</tr>
+<tr>
+<td>Merchant access to raw card details</td>
+<td>Generally unnecessary in a standard integration</td>
+<td>Generally unnecessary with supported, correctly implemented components</td>
+</tr>
+<tr>
+<td>Security of the surrounding page</td>
+<td>Merchant secures the originating website and integration</td>
+<td>Merchant also secures the page containing the payment form</td>
+</tr>
+<tr>
+<td>Third-party scripts</td>
+<td>Less control over the hosted payment page itself</td>
+<td>Scripts on the merchant&#39;s page need additional consideration</td>
+</tr>
+<tr>
+<td>Compliance assessment</td>
+<td>Often simpler</td>
+<td>Depends on implementation and eligibility criteria</td>
+</tr>
+<tr>
+<td>Backend payment verification</td>
+<td>Required for reliable order processing</td>
+<td>Required for reliable order processing</td>
+</tr>
+</tbody></table>
+<p>For a broader comparison covering design, conversion and development complexity, see my <a href="/blog/stripe-checkout-vs-embedded-checkout.html">Stripe Checkout vs Embedded Checkout article</a>.</p>
+<h2 id="is-hosted-checkout-more-secure-than-embedded-checkout" class="scroll-mt-2">Is hosted checkout more secure than embedded checkout?</h2>
+<p>A properly implemented hosted checkout can reduce the amount of payment-related frontend infrastructure that a business must secure.</p>
+<p>This is particularly useful for small ecommerce brands that use several marketing applications, analytics tools or other third-party scripts on their website. The actual payment form operates separately from most of those dependencies.</p>
+<p>That does not make hosted checkout immune to security problems.</p>
+<p>A compromised merchant website could still redirect customers to a fraudulent destination. Weak backend validation could result in incorrect payment amounts. A poorly implemented webhook endpoint could cause orders to be fulfilled incorrectly.</p>
+<p>Embedded checkout can also be a secure option when supported payment components are used properly, the surrounding page is protected and the integration is maintained.</p>
+<p>I would generally consider hosted checkout the lower-complexity starting point when there is no strong business requirement for keeping payment inside the application&#39;s interface.</p>
+<h2 id="what-is-pci-dss-and-who-is-responsible-for-it" class="scroll-mt-2">What is PCI DSS and who is responsible for it?</h2>
+<p>The Payment Card Industry Data Security Standard, commonly called PCI DSS, establishes security requirements for organisations involved in handling payment card data.</p>
+<p>Using a payment provider such as Stripe does not automatically make a merchant&#39;s entire business PCI compliant.</p>
+<p>Stripe operates as a PCI DSS compliant service provider. The merchant still needs to implement its payment integration securely and complete whatever compliance validation is appropriate for its environment.</p>
+<p>A supported integration that avoids direct handling of raw card details can substantially reduce the merchant&#39;s compliance burden compared with collecting those details in its own forms and processing them through its own servers.</p>
+<p>For further information, see <a href="https://docs.stripe.com/security/guide">Stripe&#39;s integration security guide</a>.</p>
+<h2 id="do-hosted-and-embedded-checkout-have-different-pci-requirements" class="scroll-mt-2">Do hosted and embedded checkout have different PCI requirements?</h2>
+<p>Both redirected and embedded payment integrations may be eligible for the SAQ A self-assessment questionnaire when the applicable conditions are met. SAQ A eligibility is not automatic simply because a business uses Stripe or an iframe.</p>
+<p>One significant consideration concerns scripts on the merchant&#39;s payment page.</p>
+<p>Under the SAQ A eligibility guidance for PCI DSS v4.0.1, an ecommerce merchant using an embedded third-party payment form needs to establish that its site is appropriately protected against script-based attacks that could affect the ecommerce environment. This specific eligibility condition does not apply in the same way to merchants redirecting customers to a third-party payment provider.</p>
+<p>The PCI Security Standards Council explains that merchants may address the condition using appropriate protective techniques or obtain suitable confirmation from their compliant payment provider about the protections included in its correctly implemented solution.</p>
+<p>This is explained in the council&#39;s <a href="https://www.pcisecuritystandards.org/faqs/1588/">SAQ A eligibility guidance for scripts (FAQ 1588)</a>.</p>
+<p>Other eligibility conditions still apply, and a merchant&#39;s required validation method depends on the full payment architecture. Businesses should confirm the correct assessment with their payment provider and relevant compliance-accepting organisation, such as their acquiring bank.</p>
+<h2 id="why-do-third-party-scripts-matter" class="scroll-mt-2">Why do third-party scripts matter?</h2>
+<p>An ecommerce checkout page often contains more than its payment form.</p>
+<p>It may also load tracking scripts, advertising pixels, chat widgets, tag managers, third-party applications and frontend libraries.</p>
+<p>Every unnecessary dependency on a page that influences the payment journey introduces another component that needs to be trusted and maintained. If a script or its delivery mechanism is compromised, it could potentially manipulate the surrounding checkout interface.</p>
+<p>Stripe-managed payment fields provide important isolation, but they do not protect every part of the merchant&#39;s webpage against malicious changes.</p>
+<p>For an embedded payment page, I would review which scripts are genuinely needed and remove unnecessary functionality from that part of the user journey.</p>
+<p>Depending on the architecture and applicable compliance requirements, security measures may include:</p>
+<ul>
+<li>Restricting script sources using an appropriate Content Security Policy (CSP) that remains compatible with Stripe&#39;s integration requirements.</li>
+<li>Maintaining an inventory of authorised checkout dependencies and reviewing significant changes.</li>
+<li>Using integrity checks where technically appropriate and supported.</li>
+<li>Monitoring payment-page changes and keeping frontend dependencies up to date.</li>
+<li>Restricting access to tag management, content administration and production deployments.</li>
+</ul>
+<p>These are examples of practical security measures, not a complete PCI compliance checklist.</p>
+<h2 id="should-your-backend-ever-receive-raw-card-numbers" class="scroll-mt-2">Should your backend ever receive raw card numbers?</h2>
+<p>For most ecommerce and SaaS integrations, there is no reason for the application&#39;s backend to receive raw card numbers or card verification codes.</p>
+<p>Use supported Stripe payment pages or Stripe-managed components to collect sensitive payment details.</p>
+<p>The backend can focus on business data such as internal order IDs, validated product prices, Stripe object identifiers and payment status.</p>
+<p>Avoid collecting sensitive card information in ordinary HTML inputs, application logs, error-reporting platforms or customer support forms. Stripe&#39;s secret API keys must also remain on the server rather than being exposed through frontend JavaScript.</p>
+<p>A custom checkout design does not require building your own unprotected card collection form. My <a href="/blog/stripe-checkout-vs-stripe-elements.html">Stripe Checkout vs Stripe Elements guide</a> explains how supported payment components can be used within a bespoke interface.</p>
+<h2 id="how-should-payment-amounts-be-protected" class="scroll-mt-2">How should payment amounts be protected?</h2>
+<p>Whether the customer uses hosted or embedded checkout, the merchant&#39;s backend should independently determine the amount that is payable.</p>
+<p>For example, if a customer is purchasing three products, the application should verify the product IDs, quantities, prices and relevant delivery charges using trusted server-side information.</p>
+<p>A frontend request should not be treated as authoritative merely because it came from the website&#39;s checkout interface.</p>
+<p>The backend should establish the correct order details before creating a Checkout Session or PaymentIntent and associate the payment with the appropriate internal record.</p>
+<p>Even if Stripe successfully processes a payment, it does not automatically establish that the merchant calculated the correct amount or associated it with the right order.</p>
+<p>I&#39;ve explored the API-level differences in my <a href="/blog/stripe-checkout-sessions-vs-payment-intents.html">Checkout Sessions vs Payment Intents article</a>.</p>
+<h2 id="how-do-you-securely-confirm-successful-payments" class="scroll-mt-2">How do you securely confirm successful payments?</h2>
+<p>A customer arriving on an order confirmation page is not sufficient proof that payment has completed.</p>
+<p>Customers may close a browser, return to the website before a delayed payment settles or encounter an interrupted authentication flow.</p>
+<p>For both hosted and embedded checkout, I would use verified Stripe webhook events alongside durable order records to determine what should happen after payment.</p>
+<p>An implementation should:</p>
+<ul>
+<li>Verify webhook signatures using the correct endpoint signing secret.</li>
+<li>Confirm relevant payment status and associate the event with the expected order.</li>
+<li>Verify the payment amount and currency against the authoritative order record.</li>
+<li>Handle repeated or out-of-order events safely so that an order is not fulfilled twice.</li>
+<li>Account for delayed payment methods and failed or pending payments.</li>
+</ul>
+<p>For subscription products, the application must also recognise changes to subscription status and billing outcomes. A customer portal can initiate billing changes, but the application still needs to synchronise the results with its own account records.</p>
+<p>See <a href="https://docs.stripe.com/webhooks">Stripe&#39;s webhook documentation</a> and <a href="https://docs.stripe.com/checkout/fulfillment">checkout fulfilment guide</a> for implementation guidance.</p>
+<h2 id="what-about-3d-secure-and-payment-authentication" class="scroll-mt-2">What about 3D Secure and payment authentication?</h2>
+<p>Both hosted and embedded Stripe integrations can support additional cardholder authentication when required.</p>
+<p>A customer may need to complete a security challenge through their bank or another payment service, even when the checkout is normally displayed within the merchant&#39;s website.</p>
+<p>For that reason, businesses should avoid promising that customers will never leave their website during a payment.</p>
+<p>The application should handle required authentication steps, failures and interrupted journeys appropriately rather than attempting to remove security controls to make the payment experience appear more seamless.</p>
+<p>See <a href="https://docs.stripe.com/payments/3d-secure">Stripe&#39;s 3D Secure documentation</a> for more information.</p>
+<h2 id="what-should-businesses-check-before-launching-a-checkout" class="scroll-mt-2">What should businesses check before launching a checkout?</h2>
+<p>Before moving a payment integration into production, I would want to verify:</p>
+<ul>
+<li>HTTPS is correctly configured across the website and payment endpoints.</li>
+<li>Secret keys and webhook signing secrets are stored securely, with separate test and live configurations.</li>
+<li>Order amounts and account permissions are validated on the backend.</li>
+<li>Webhook events cannot result in duplicate order fulfilment or premature access to paid features.</li>
+<li>Failed payments, authentication challenges and delayed payments have been tested.</li>
+<li>The checkout page contains only necessary and authorised third-party scripts.</li>
+<li>The business understands its compliance validation obligations and who is responsible for ongoing security maintenance.</li>
+</ul>
+<p>For an existing payment system, reviewing these areas may be more commercially valuable than rebuilding the checkout just to change its appearance.</p>
+<h2 id="frequently-asked-questions" class="scroll-mt-2">Frequently asked questions</h2>
+<h3>Does Stripe Checkout make my business PCI compliant automatically?</h3>
+<p>No. Stripe can reduce the scope of payment card data handling through its supported integrations, but the business remains responsible for secure implementation and applicable compliance validation.</p>
+<h3>Is an embedded checkout form unsafe?</h3>
+<p>No. A supported embedded integration can be secure when implemented according to the payment provider&#39;s guidance. The merchant needs to account for risks associated with the surrounding page.</p>
+<h3>Does using an iframe eliminate every payment security risk?</h3>
+<p>No. Payment fields may be isolated from the surrounding website, but the merchant&#39;s page, scripts, backend and order management remain relevant to security.</p>
+<h3>Is a hosted checkout better for a small ecommerce store?</h3>
+<p>It is often a sensible starting point because the payment interface requires less custom development and maintenance. However, the correct decision depends on business requirements and the payment architecture.</p>
+<h2 id="which-checkout-would-i-recommend" class="scroll-mt-2">Which checkout would I recommend?</h2>
+<p>For most small businesses with conventional purchasing journeys, I would evaluate hosted Checkout first because it reduces the amount of payment-related interface that needs to be developed and maintained.</p>
+<p>I would choose embedded Checkout or Elements when there is a concrete business requirement for an integrated payment experience, provided the team is prepared to maintain the surrounding application securely.</p>
+<p>Neither option should be selected on the assumption that the payment provider takes responsibility for the entire ecommerce system.</p>
+<h2 id="need-help-implementing-or-reviewing-your-stripe-integration" class="scroll-mt-2">Need help implementing or reviewing your Stripe integration?</h2>
+<p>I work with businesses and digital agencies on Stripe payment functionality, recurring billing, backend validation and reliable webhook-based order processing.</p>
+<p>If you are planning a payment integration or reviewing an existing checkout, explore my <a href="/services/stripe-integration/">Stripe integration development services</a> or <a href="/#contact">get in touch to discuss your requirements</a>.</p>
+<p>For an example of practical implementation work, see my <a href="/case-studies/stripe-subscription-integration/">Stripe subscription integration case study</a>. If you are budgeting for development, my <a href="/blog/stripe-integration-cost-uk.html">Stripe integration cost guide</a> explains the factors that affect project scope.</p>
+
+            </div>
+          </div>
+
+          <!-- Article enquiry CTA -->
+
+          <div class="mt-10 section-shell rounded-2xl p-6 md:p-8">
+            <p
+              class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-3"
+            >
+              Development support
+            </p>
+
+            <h2 class="text-2xl font-bold mb-3">
+              Have a similar technical challenge?
+            </h2>
+
+            <p class="text-gray-400 leading-relaxed mb-6">
+              Whether you need custom Shopify functionality,
+              a payment integration or additional capacity for
+              your agency, get in touch to discuss your requirements.
+            </p>
+
+            <a
+              href="/#contact"
+              class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-5 py-3 rounded-lg font-bold transition"
+            >
+              Discuss your project
+
+              <i
+                aria-hidden="true"
+                data-lucide="arrow-right"
+                class="w-5 h-5"
+              ></i>
+            </a>
+          </div>
+
+          <!-- Back to blog -->
+
+          <div class="mt-8">
+            <a
+              href="/blog/"
+              class="inline-flex items-center gap-2 text-indigo-300 hover:text-indigo-200 font-semibold"
+            >
+              <i
+                data-lucide="arrow-left"
+                class="w-4 h-4"
+                aria-hidden="true"
+              ></i>
+
+              Back to all articles
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main> <footer class="bg-gray-950/40 py-10 px-6 text-gray-400 border-t border-white/5">
+  <div
+    class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5"
+  >
+    <div>
+      <p class="text-white font-semibold">Hamza Mohammed</p>
+      <p class="text-sm mt-1">
+        Freelance Shopify &amp; ecommerce developer · London, UK
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-5 text-sm">
+      <a class="hover:text-white" href="/services/">Services</a
+      ><a class="hover:text-white" href="/#agency">Agency support</a
+      ><a class="hover:text-white" href="/blog/">Blog</a
+      ><a class="hover:text-white" href="/#contact">Contact</a>
+    </div>
+    <p class="text-sm">© 2026 Hamza Mohammed</p>
+  </div>
+</footer>
+ <script src="/js/site.js"></script>
+  </body>
+</html>
