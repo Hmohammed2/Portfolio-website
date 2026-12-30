@@ -6,9 +6,11 @@ import "isomorphic-fetch";
 import { ConfidentialClientApplication } from "@azure/msal-node";
 
 dotenv.config();
-const app = express();
-const PORT = 7777;
 
+const app = express();
+const PORT = Number(process.env.PORT) || 7777;
+
+// Microsoft Graph authentication
 const msal = new ConfidentialClientApplication({
   auth: {
     clientId: process.env.MS_CLIENT_ID,
@@ -21,117 +23,221 @@ async function getToken() {
   const result = await msal.acquireTokenByClientCredential({
     scopes: ["https://graph.microsoft.com/.default"],
   });
+
   return result.accessToken;
 }
 
-export async function sendEmail(to, subject, text, html) {
+// Send email through Microsoft Graph
+export async function sendEmail(to, subject, text, html, replyToEmail) {
   const token = await getToken();
 
   const client = Client.init({
     authProvider: (done) => done(null, token),
   });
 
-  return client.api(`/users/${process.env.MS_SENDER}/sendMail`).post({
-    message: {
-      subject,
-      body: { contentType: "HTML", content: html },
-      toRecipients: [{ emailAddress: { address: to } }],
+  const message = {
+    subject,
+    body: {
+      contentType: html ? "HTML" : "Text",
+      content: html || text,
     },
+    toRecipients: [
+      {
+        emailAddress: {
+          address: to,
+        },
+      },
+    ],
+  };
+
+  // Reply directly to the enquiry sender.
+  if (replyToEmail) {
+    message.replyTo = [
+      {
+        emailAddress: {
+          address: replyToEmail,
+        },
+      },
+    ];
+  }
+
+  return client.api(`/users/${process.env.MS_SENDER}/sendMail`).post({
+    message,
     saveToSentItems: true,
   });
 }
 
-// Middleware
+// CORS configuration
 const allowedOrigins = [
-  "http://localhost:5001", // local frontend dev
-  "http://localhost", // local frontend dev
-  "https://hamzamohammed.com", // production domain
+  "http://localhost:5001",
+  "http://localhost",
+  "http://127.0.0.1:5001",
+  "http://127.0.0.1",
+  "https://hamzamohammed.com",
   "https://www.hamzamohammed.com",
 ];
 
 app.use(
   cors({
-    origin: function (origin, callback) {
-      // Allow server-to-server / curl / Postman (no origin)
-      if (!origin) return callback(null, true);
-
-      if (allowedOrigins.includes(origin)) {
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      callback(new Error("Not allowed by CORS"));
+      return callback(new Error("Not allowed by CORS"));
     },
     methods: ["POST"],
     allowedHeaders: ["Content-Type"],
     credentials: false,
   }),
 );
-app.use(express.json());
-// Serve static files from the
-// API Endpoint to send emails
+
+app.use(express.json({ limit: "16kb" }));
+
+// Input helpers
+const cleanString = (value) => (typeof value === "string" ? value.trim() : "");
+
+const escapeHtml = (value) =>
+  value.replace(/[&<>"']/g, (character) => {
+    const replacements = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+
+    return replacements[character];
+  });
+
+// Contact form API
 app.post("/api/send-email", async (req, res) => {
-  console.log("RAW BODY:", req.body);
-  console.log("HEADERS:", req.headers["content-type"]);
+  const body = req.body ?? {};
 
-  const { name, email, issues, store_url } = req.body ?? {};
-
-  if (!name || !email || !store_url || !issues) {
-    return res.status(400).json({ error: "All fields are required" });
+  // Honeypot: silently ignore bot submissions.
+  if (cleanString(body.website)) {
+    return res.json({ success: true });
   }
 
-  // Honeypot field (bot killer)
-  if (req.body.website) return res.status(200).json({ success: true });
+  const name = cleanString(body.name);
+  const email = cleanString(body.email);
+  const company = cleanString(body.company);
+  const storeUrl = cleanString(body.store_url);
+  const issues = cleanString(body.issues);
 
+  // Only three required fields.
+  if (!name || !email || !issues) {
+    return res.status(400).json({
+      error: "Please add your name, email and message.",
+    });
+  }
+
+  // Field length limits.
+  if (
+    name.length > 120 ||
+    email.length > 254 ||
+    company.length > 120 ||
+    storeUrl.length > 300 ||
+    issues.length > 3000
+  ) {
+    return res.status(400).json({
+      error: "One of your entries is too long.",
+    });
+  }
+
+  // Email format validation.
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({
+      error: "Please enter a valid email address.",
+    });
+  }
+
+  // Escape user input before placing it in HTML.
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeCompany = escapeHtml(company);
+  const safeStoreUrl = escapeHtml(storeUrl);
+  const safeIssues = escapeHtml(issues).replace(/\r?\n/g, "<br>");
+
+  // Formatted email
   const htmlContent = `
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>New Contact Form Submission</title>
-            <style>
-                body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
-                .container { max-width: 600px; background: #ffffff; padding: 20px; margin: 0 auto; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
-                h2 { color: #333; }
-                .details { margin-top: 20px; padding: 15px; background: #f9f9f9; border-left: 4px solid #007BFF; }
-                .footer { margin-top: 20px; font-size: 12px; color: #777; text-align: center; }
-            </style>
-        </head>
-        <body>
-            <div class="container">
-                <h2>New Contact Form Submission</h2>
-                <p>You have received a new message from your website contact form.</p>
-                <div class="details">
-                    <p><strong>Name:</strong> ${name}</p>
-                    <p><strong>Email:</strong> ${email}</p>
-                    <p><strong>Store URL:</strong> ${store_url}</p>
-                    <p><strong>Message:</strong></p>
-                    <p>${issues}</p>
-                </div>
-            </div>
-        </body>
-        </html>
-    `;
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <title>New enquiry</title>
+      </head>
+
+      <body style="
+        font-family:Arial,sans-serif;
+        background:#f4f4f4;
+        padding:20px;
+        color:#222;
+      ">
+        <div style="
+          max-width:600px;
+          background:#fff;
+          padding:24px;
+          margin:0 auto;
+          border-radius:8px;
+        ">
+          <h2>New website enquiry</h2>
+
+          <p><strong>Name:</strong> ${safeName}</p>
+
+          <p><strong>Email:</strong> ${safeEmail}</p>
+
+          ${
+            company
+              ? `<p><strong>Company / agency:</strong> ${safeCompany}</p>`
+              : ""
+          }
+
+          ${storeUrl ? `<p><strong>Website:</strong> ${safeStoreUrl}</p>` : ""}
+
+          <hr style="
+            border:0;
+            border-top:1px solid #ddd;
+            margin:20px 0;
+          ">
+
+          <p><strong>Message:</strong></p>
+
+          <p style="line-height:1.6;">
+            ${safeIssues}
+          </p>
+        </div>
+      </body>
+    </html>
+  `;
+
+  // Plain-text alternative
+  const plainText = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    company && `Company / agency: ${company}`,
+    storeUrl && `Website: ${storeUrl}`,
+    `Message:\n${issues}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   try {
     await sendEmail(
-      "hamza_mohammed15@hotmail.com",
-      `New Lead – ${email}`,
-      `Name: ${name}\nEmail: ${email}\nStore URL: ${store_url}\nMessage:\n${issues}`,
+      "contact@hamzamohammed.com",
+      `New website enquiry – ${name}`,
+      plainText,
       htmlContent,
+      email,
     );
 
-    res.json({ success: true });
-  } catch (err) {
-    console.error("Email submission failed:", {
-      message: err.message,
-      code: err.code,
-      statusCode: err.statusCode,
-      body: err.body,
-      stack: err.stack,
-    });
+    return res.json({ success: true });
+  } catch (error) {
+    console.error("Email submission failed:", error);
 
-    res.status(500).json({ error: "Mail failed" });
+    return res.status(500).json({
+      error: "Unable to send message.",
+    });
   }
 });
 

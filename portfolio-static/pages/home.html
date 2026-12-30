@@ -675,6 +675,7 @@
     class="max-w-7xl mx-auto py-16 md:py-24 px-4 sm:px-6"
     data-aos="fade-up"
     id="contact"
+    aria-labelledby="contact-heading"
   >
     <div class="section-shell rounded-2xl shadow-xl p-5 sm:p-8 lg:p-10">
       <div
@@ -684,33 +685,30 @@
           <p
             class="text-indigo-300 text-sm uppercase tracking-wide font-semibold mb-3"
           >
-            Project enquiries
+            Get in touch
           </p>
 
-          <h2 class="text-3xl md:text-4xl font-bold mb-5">
-            Let’s discuss your development needs
+          <h2 class="text-3xl md:text-4xl font-bold mb-5" id="contact-heading">
+            Need a developer for your project or agency?
           </h2>
 
           <p class="text-gray-300 leading-relaxed mb-4">
-            Tell me what you need help with, whether it’s a Shopify issue, a
-            payment integration or additional development capacity for your
-            agency.
+            Whether you're running a Shopify store, building a new business
+            website, need an integration, or want extra development support for
+            your agency, I'd be happy to hear about it.
           </p>
 
           <p class="text-gray-400 leading-relaxed">
-            Include a link to your website, the problem you want to solve and
-            your expected budget or deadline if you know them. I can then advise
-            on scope and the best way forward.
+            A short description is enough to get started. You don't need a
+            finished website, confirmed budget or detailed technical brief to
+            reach out.
           </p>
 
-          <!-- Direct contact details -->
           <div class="mt-8 pt-8 border-t border-white/10 space-y-6">
-            <!-- Email -->
             <div>
               <p class="text-sm text-gray-400 mb-3">
                 Prefer to email directly?
               </p>
-
               <a
                 class="inline-flex items-center gap-3 text-indigo-300 font-medium hover:text-white transition-colors break-all"
                 href="mailto:contact@hamzamohammed.com"
@@ -720,15 +718,12 @@
                   class="w-5 h-5 flex-shrink-0"
                   aria-hidden="true"
                 ></i>
-
                 contact@hamzamohammed.com
               </a>
             </div>
 
-            <!-- Professional profiles -->
             <div>
               <p class="text-sm text-gray-400 mb-3">Connect with me on</p>
-
               <div class="flex flex-wrap gap-3">
                 <a
                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-200 hover:bg-indigo-500/10 hover:border-indigo-400/30 hover:text-indigo-300 transition-colors"
@@ -741,9 +736,7 @@
                     class="w-4 h-4"
                     aria-hidden="true"
                   ></i>
-
                   LinkedIn
-
                   <i
                     data-lucide="external-link"
                     class="w-3 h-3 text-gray-500"
@@ -762,9 +755,7 @@
                     class="w-4 h-4"
                     aria-hidden="true"
                   ></i>
-
                   Upwork
-
                   <i
                     data-lucide="external-link"
                     class="w-3 h-3 text-gray-500"
@@ -775,14 +766,16 @@
             </div>
           </div>
         </div>
+
         <div class="lg:col-span-7">
           <div
-            class="bg-gray-950/50 p-4 sm:p-6 md:p-8 rounded-xl space-y-5 max-w-2xl ml-auto border border-white/5"
+            class="bg-gray-950/50 p-4 sm:p-6 md:p-8 rounded-xl max-w-2xl ml-auto border border-white/5"
           >
             <div
               class="hidden text-center py-8 sm:py-10"
               id="form-success"
               role="status"
+              tabindex="-1"
             >
               <div
                 class="w-14 h-14 sm:w-16 sm:h-16 bg-emerald-500/15 rounded-full flex items-center justify-center mx-auto mb-4"
@@ -790,34 +783,48 @@
                 <i
                   class="w-7 h-7 sm:w-8 sm:h-8 text-emerald-400"
                   data-lucide="check-circle-2"
+                  aria-hidden="true"
                 ></i>
               </div>
               <h3 class="text-xl sm:text-2xl font-semibold mb-2">
                 Thanks — enquiry received
               </h3>
               <p class="text-gray-400 text-sm sm:text-base">
-                I’ll review your requirements and get back to you.
+                I'll review your message and get back to you.
               </p>
             </div>
+
             <form
               action="#"
               class="space-y-4 sm:space-y-5"
               id="contact-form"
               method="post"
             >
+              <div>
+                <h3 class="text-lg font-semibold text-white">
+                  Tell me a little about what you need
+                </h3>
+                <p class="text-sm text-gray-400 mt-1">
+                  Only your name, email and message are required.
+                </p>
+              </div>
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     class="block text-sm font-medium text-gray-200 mb-2"
                     for="enquiry-name"
-                    >Your name</label
-                  ><input
+                  >
+                    Your name
+                  </label>
+                  <input
                     autocomplete="name"
-                    class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/10 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     id="enquiry-name"
                     name="name"
                     placeholder="Your name"
-                    required=""
+                    required
+                    maxlength="120"
                     type="text"
                   />
                 </div>
@@ -825,83 +832,133 @@
                   <label
                     class="block text-sm font-medium text-gray-200 mb-2"
                     for="enquiry-email"
-                    >Email address</label
-                  ><input
+                  >
+                    Email address
+                  </label>
+                  <input
                     autocomplete="email"
-                    class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/10 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     id="enquiry-email"
                     name="email"
-                    placeholder="you@company.com"
-                    required=""
+                    placeholder="you@example.com"
+                    required
+                    maxlength="254"
                     type="email"
                   />
                 </div>
               </div>
-              <div>
-                <label
-                  class="block text-sm font-medium text-gray-200 mb-2"
-                  for="enquiry-store_url"
-                  >Business or website URL</label
-                ><input
-                  autocomplete="url"
-                  class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  id="enquiry-store_url"
-                  name="store_url"
-                  placeholder="https://yourwebsite.co.uk"
-                  required=""
-                  type="url"
-                />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-200 mb-2"
+                    for="enquiry-company"
+                  >
+                    Company or agency
+                    <span class="font-normal text-gray-400">(optional)</span>
+                  </label>
+                  <input
+                    autocomplete="organization"
+                    class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/10 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    id="enquiry-company"
+                    name="company"
+                    placeholder="Business name"
+                    maxlength="120"
+                    type="text"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-200 mb-2"
+                    for="enquiry-store_url"
+                  >
+                    Website
+                    <span class="font-normal text-gray-400">(optional)</span>
+                  </label>
+                  <input
+                    autocomplete="url"
+                    inputmode="url"
+                    class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/10 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    id="enquiry-store_url"
+                    name="store_url"
+                    placeholder="example.com"
+                    maxlength="300"
+                    type="text"
+                  />
+                </div>
               </div>
+
               <div>
                 <label
                   class="block text-sm font-medium text-gray-200 mb-2"
                   for="enquiry-issues"
-                  >What do you need help with?</label
-                ><textarea
-                  class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/5 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  What do you need help with?
+                </label>
+                <textarea
+                  class="w-full px-4 py-3 rounded-lg bg-gray-800 text-white border border-white/10 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   id="enquiry-issues"
                   name="issues"
-                  placeholder="Tell me about your requirements, budget and ideal timeline."
-                  required=""
+                  placeholder="For example: I need help fixing my Shopify checkout, building an integration, or supporting my agency on an upcoming project."
+                  required
+                  maxlength="3000"
                   rows="5"
                 ></textarea>
+                <p class="text-xs text-gray-400 mt-2">
+                  Include a budget or deadline if you have one — no need to know
+                  yet.
+                </p>
               </div>
-              <input
-                aria-hidden="true"
-                autocomplete="off"
-                class="hidden"
-                name="website"
-                tabindex="-1"
-                type="text"
-              />
+
+              <!-- Honeypot: leave the real website field named "store_url". -->
+              <div class="absolute -left-[9999px]" aria-hidden="true">
+                <label for="enquiry-honeypot">Leave this field empty</label>
+                <input
+                  id="enquiry-honeypot"
+                  name="website"
+                  autocomplete="off"
+                  tabindex="-1"
+                  type="text"
+                />
+              </div>
+
               <button
+                id="contact-submit"
                 class="w-full min-h-[52px] bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-bold transition inline-flex items-center justify-center gap-2"
                 type="submit"
               >
-                Send enquiry
+                <span id="contact-submit-label">Send enquiry</span>
+
                 <i
                   aria-hidden="true"
                   class="w-5 h-5"
                   data-lucide="arrow-right"
                 ></i>
               </button>
+
               <p
                 aria-live="polite"
-                class="text-sm text-gray-400 text-center pt-1"
+                class="text-sm text-gray-400 text-center min-h-[1.25rem]"
                 id="form-status"
                 role="status"
               ></p>
+
               <div
-                class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-gray-400 text-center pt-2"
+                class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-gray-400 text-center pt-1"
               >
                 <span class="inline-flex items-center gap-2">
-                  <i class="w-4 h-4 flex-shrink-0" data-lucide="clock"></i>
-                  Usually replied to within 24–48 hours
+                  <i
+                    class="w-4 h-4 flex-shrink-0"
+                    data-lucide="clock"
+                    aria-hidden="true"
+                  ></i>
+                  Usually replies within 24–48 hours
                 </span>
                 <span class="inline-flex items-center gap-2">
                   <i
                     class="w-4 h-4 flex-shrink-0"
                     data-lucide="check-circle-2"
+                    aria-hidden="true"
                   ></i>
                   No obligation
                 </span>
