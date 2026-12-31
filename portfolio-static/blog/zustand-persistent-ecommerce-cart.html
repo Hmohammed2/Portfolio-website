@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-WGFFP9RF"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+
+    
+  
+    <title>How I Built a Persistent Ecommerce Cart with Zustand and Next.js | Hamza Mohammed</title>
+
+    <meta name="description" content="How I built a persistent Next.js shopping cart using Zustand and localStorage, with GA4 ecommerce tracking and Django/PostgreSQL checkout validation." />
+    <meta name="author" content="Hamza Mohammed" />
+
+    <link rel="canonical" href="https://hamzamohammed.com/blog/zustand-persistent-ecommerce-cart.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hamzamohammed.com/blog/zustand-persistent-ecommerce-cart.html" />
+    <meta property="og:title" content="How I Built a Persistent Ecommerce Cart with Zustand and Next.js | Hamza Mohammed" />
+    <meta property="og:description" content="How I built a persistent Next.js shopping cart using Zustand and localStorage, with GA4 ecommerce tracking and Django/PostgreSQL checkout validation." />
+    <meta property="og:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://hamzamohammed.com/blog/zustand-persistent-ecommerce-cart.html" />
+    <meta name="twitter:title" content="How I Built a Persistent Ecommerce Cart with Zustand and Next.js | Hamza Mohammed" />
+    <meta name="twitter:description" content="How I built a persistent Next.js shopping cart using Zustand and localStorage, with GA4 ecommerce tracking and Django/PostgreSQL checkout validation." />
+    <meta name="twitter:image" content="https://hamzamohammed.com/assets/HamzaM.webp" />
+  
+
+  <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How I Built a Persistent Ecommerce Cart with Zustand and Next.js",
+  "description": "How I built a persistent Next.js shopping cart using Zustand and localStorage, with GA4 ecommerce tracking and Django/PostgreSQL checkout validation.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Person",
+    "name": "Hamza Mohammed",
+    "url": "https://hamzamohammed.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Hamza Mohammed"
+  },
+  "mainEntityOfPage": "https://hamzamohammed.com/blog/zustand-persistent-ecommerce-cart.html",
+  "image": "https://hamzamohammed.com/assets/HamzaM.webp"
+}
+  </script>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/assets/favicon-branded-h-dot.svg"
+    />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/assets/apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#020617" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-gray-900 focus:p-3"
+    >
+      Skip to content
+    </a>
+
+    <nav
+  class="fixed top-0 left-0 w-full h-20 bg-gradient-to-b from-gray-950/90 to-gray-950/50 backdrop-blur z-50 border-b border-white/5"
+>
+  <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+    <a class="text-lg sm:text-xl font-bold tracking-tight" href="/"
+      >Hamza<span class="text-indigo-400">.</span> Mohammed</a
+    >
+    <ul class="hidden lg:flex items-center gap-6 text-gray-300">
+      <li><a class="hover:text-white" href="/#projects">Work</a></li>
+      <li><a class="hover:text-white" href="/services/">Services</a></li>
+      <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+      <li><a class="hover:text-white" href="/#about">About</a></li>
+      <li>
+        <a class="hover:text-white" href="/blog/">Blog</a>
+      </li>
+      <li>
+        <a
+          class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          href="/#contact"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+    <button
+      aria-controls="nav-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+      class="lg:hidden text-gray-300 hover:text-white focus:outline-none"
+      id="menu-toggle"
+    >
+      <svg
+        class="w-6 h-6"
+        fill="none"
+        stroke="currentColor"
+        viewbox="0 0 24 24"
+      >
+        <path
+          d="M4 6h16M4 12h16M4 18h16"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        ></path>
+      </svg>
+    </button>
+  </div>
+  <div
+    class="hidden lg:hidden bg-gray-950/95 backdrop-blur border-t border-gray-800"
+    id="nav-menu"
+  >
+    <ul class="flex flex-col px-6 py-6 space-y-4 text-gray-300">
+      <li><a class="block hover:text-white" href="/#projects">Work</a></li>
+      <li>
+        <a class="block hover:text-white" href="/#services">Services</a>
+      </li>
+      <li><a class="hover:text-white" href="/#agency">For agencies</a></li>
+      <li><a class="block hover:text-white" href="/#about">About</a></li>
+      <li>
+        <a class="block hover:text-white" href="/blog/">Blog</a>
+      </li>
+      <li>
+        <a
+          class="inline-block bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          href="/#contact"
+          >Get in touch</a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>
+ <main id="main-content" class="pt-28 md:pt-32 pb-16 md:pb-24 px-4 sm:px-6">
+    <article class="max-w-7xl mx-auto">
+
+      <!-- Breadcrumbs -->
+
+      <nav class="text-sm text-gray-400 mb-8" aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 flex-wrap">
+          <li>
+            <a href="/" class="hover:text-white">Home</a>
+          </li>
+
+          <li aria-hidden="true">
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            ></i>
+          </li>
+
+          <li>
+            <a href="/blog/" class="hover:text-white">Blog</a>
+          </li>
+
+          <li aria-hidden="true">
+            <i
+              data-lucide="chevron-right"
+              class="w-4 h-4"
+              aria-hidden="true"
+            ></i>
+          </li>
+
+          <li>
+            <span class="text-white" aria-current="page">
+              How I Built a Persistent Ecommerce Cart with Zustand and Next.js
+            </span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Article header -->
+
+      <header class="mb-10 md:mb-14 max-w-4xl">
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500/15 text-indigo-200 border border-indigo-400/20 rounded-full text-sm mb-6"
+        >
+          Next.js &amp; Ecommerce
+        </span>
+
+        <h1
+          class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-6"
+        >
+          How I Built a Persistent Ecommerce Cart with Zustand and Next.js
+        </h1>
+
+        <p
+          class="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mb-6"
+        >
+          How I built a persistent Next.js shopping cart using Zustand and localStorage, with GA4 ecommerce tracking and Django/PostgreSQL checkout validation.
+        </p>
+
+        <!-- Author information -->
+
+        <div class="flex flex-wrap items-center gap-3 text-sm text-gray-400">
+          <a
+            href="/#about"
+            class="inline-flex items-center gap-2 hover:text-white transition"
+          >
+            <img
+              src="/assets/HamzaM.webp"
+              alt=""
+              width="32"
+              height="32"
+              class="w-8 h-8 rounded-full object-cover"
+            />
+
+            By Hamza Mohammed
+          </a>
+
+          <span>•</span>
+
+          <time datetime="2026-12-31">
+            31 December 2026
+          </time>
+
+          <span>•</span>
+
+          <span>11 min read</span>
+        </div>
+      </header>
+
+      <!-- Mobile table of contents -->
+
+      
+            <div class="lg:hidden mb-8">
+              
+    <div class="glass-card rounded-2xl p-5">
+      <p class="text-sm font-semibold text-white mb-4">
+        On this page
+      </p>
+
+      <nav aria-label="Table of contents">
+        <ul class="space-y-3">
+          
+        <li>
+          <a
+            href="#the-problem-cart-state-across-the-storefront"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            The problem: cart state across the storefront
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#defining-the-store-with-zustand"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Defining the store with Zustand
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#making-cart-items-survive-a-page-refresh"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Making cart items survive a page refresh
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#adding-products-without-losing-their-variants"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Adding products without losing their variants
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#calculating-totals-and-the-free-shipping-threshold"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Calculating totals and the free-shipping threshold
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#tracking-cart-interactions-with-ga4"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Tracking cart interactions with GA4
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#carrying-the-selection-into-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Carrying the selection into checkout
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#validating-the-cart-with-django-and-postgresql"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Validating the cart with Django and PostgreSQL
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#a-few-implementation-details-id-tighten-up"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            A few implementation details I'd tighten up
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#was-zustand-the-right-choice"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Was Zustand the right choice?
+          </a>
+        </li>
+      
+        </ul>
+      </nav>
+    </div>
+  
+            </div>
+          
+
+      <!-- Article layout -->
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Desktop sidebar -->
+
+        <aside
+          class="hidden lg:block lg:col-span-3 sticky top-28 space-y-6 max-h-[calc(100vh-8rem)] overflow-y-auto"
+        >
+          
+    <div class="glass-card rounded-2xl p-5">
+      <p class="text-sm font-semibold text-white mb-4">
+        On this page
+      </p>
+
+      <nav aria-label="Table of contents">
+        <ul class="space-y-3">
+          
+        <li>
+          <a
+            href="#the-problem-cart-state-across-the-storefront"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            The problem: cart state across the storefront
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#defining-the-store-with-zustand"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Defining the store with Zustand
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#making-cart-items-survive-a-page-refresh"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Making cart items survive a page refresh
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#adding-products-without-losing-their-variants"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Adding products without losing their variants
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#calculating-totals-and-the-free-shipping-threshold"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Calculating totals and the free-shipping threshold
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#tracking-cart-interactions-with-ga4"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Tracking cart interactions with GA4
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#carrying-the-selection-into-checkout"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Carrying the selection into checkout
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#validating-the-cart-with-django-and-postgresql"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Validating the cart with Django and PostgreSQL
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#a-few-implementation-details-id-tighten-up"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            A few implementation details I'd tighten up
+          </a>
+        </li>
+      
+        <li>
+          <a
+            href="#was-zustand-the-right-choice"
+            class="block text-sm text-gray-400 hover:text-white transition leading-relaxed"
+          >
+            Was Zustand the right choice?
+          </a>
+        </li>
+      
+        </ul>
+      </nav>
+    </div>
+  
+
+          <div class="glass-card rounded-2xl p-5">
+            <p class="text-sm font-semibold text-white mb-3">
+              Need development support?
+            </p>
+
+            <p class="text-sm text-gray-400 leading-relaxed mb-4">
+              I help businesses and digital agencies with Shopify
+              development, payments, custom integrations and
+              ongoing support.
+            </p>
+
+            <a
+              href="/#contact"
+              class="inline-flex items-center gap-2 text-sm text-indigo-300 hover:text-indigo-200 font-semibold"
+            >
+              Discuss your project
+
+              <i
+                aria-hidden="true"
+                data-lucide="arrow-right"
+                class="w-4 h-4"
+              ></i>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Main article content -->
+
+        <div class="lg:col-span-9 min-w-0 max-w-4xl">
+          <div
+            class="section-shell gradient-border rounded-2xl p-5 sm:p-8 md:p-10"
+          >
+            <div class="blog-content">
+              <p>When I built <a href="https://arcadesticklabs.co.uk/">ArcadeStickLabs</a>, I wanted the shopping cart to feel like part of the storefront rather than a separate page that only worked after someone signed in.</p>
+<p>Customers needed to be able to add arcade parts, browse other products, change quantities and come back to their selections after refreshing the page. The store also has colour variants and configurable bundles, so a cart line couldn&#39;t always be identified by a product ID alone.</p>
+<p>I used <strong>Zustand</strong> to manage the cart state in <strong>Next.js</strong>, with its <code>persist</code> middleware storing selected items in the browser&#39;s <code>localStorage</code>. The backend uses <strong>Django and PostgreSQL</strong> to validate the cart at checkout, so the frontend state is there for convenience, not as a trusted record of what a customer can buy. Here&#39;s how the implementation works, where it gets more interesting than a basic cart tutorial, and what I&#39;d improve as the store grows.</p>
+<h2 id="the-problem-cart-state-across-the-storefront" class="scroll-mt-2">The problem: cart state across the storefront</h2>
+<p>In a typical ecommerce journey, a customer might add a joystick from the product listing, open a product detail page, then navigate to the cart or checkout. The cart badge, product quantities and subtotal all need to reflect the same selections.</p>
+<p><img src="/assets/zustand/product-catalogue.webp" alt="ArcadeStickLabs product catalogue showing arcade parts that can be added to the cart"></p>
+<p><em>The shop catalogue is one of several places where customers interact with the same cart.</em></p>
+<p>Keeping the cart inside the product page&#39;s local React state wouldn&#39;t work well: navigating elsewhere would leave different parts of the application with different views of the basket. I wanted a small shared store that components could read and update without passing cart data through several layers of props.</p>
+<p>Zustand suited that requirement. It let me keep cart actions and state together, then use the same hook from product listings, product detail pages and the cart itself.</p>
+<h2 id="defining-the-store-with-zustand" class="scroll-mt-2">Defining the store with Zustand</h2>
+<p>The core store lives in <code>useCart.ts</code>. It tracks the items in the cart and exposes actions for adding, removing and updating them, alongside helpers to calculate totals.</p>
+<p>Here&#39;s a shortened version of the shape of the store:</p>
+<pre><code class="language-typescript">import { create } from &quot;zustand&quot;;
+import { persist } from &quot;zustand/middleware&quot;;
+
+interface CartState {
+  items: CartItem[];
+  addItem: (item: CartItem) =&gt; void;
+  removeItem: (id: number, colour?: string | null) =&gt; void;
+  updateQuantity: (
+    id: number,
+    colour: string | null,
+    quantity: number
+  ) =&gt; void;
+  clearCart: () =&gt; void;
+  getTotalPrice: () =&gt; number;
+  getTotalItems: () =&gt; number;
+}
+</code></pre>
+<p><code>CartItem</code> is my application&#39;s item type, rather than a type supplied by Zustand. The implementation also includes delivery selection, item-count helpers, toast notifications and GA4 ecommerce tracking.</p>
+<p>A benefit of putting these operations in one place is that the cart page doesn&#39;t have to reproduce the logic for removing a product or changing quantities. It calls the store&#39;s actions and renders the updated result.</p>
+<h2 id="making-cart-items-survive-a-page-refresh" class="scroll-mt-2">Making cart items survive a page refresh</h2>
+<p>The persistence requirement is handled by Zustand&#39;s <code>persist</code> middleware. The important part of my configuration is quite small:</p>
+<pre><code class="language-typescript">export const useCart = create&lt;CartState&gt;()(
+  persist(
+    (set, get) =&gt; ({
+      items: [],
+      // Cart actions and computed helpers are defined here.
+    }),
+    {
+      name: &quot;cart-storage&quot;,
+      partialize: (state) =&gt; ({ items: state.items }),
+    }
+  )
+);
+</code></pre>
+<p><em>The excerpt is shortened to highlight the persistence configuration; it isn&#39;t the complete store implementation.</em></p>
+<p>The <code>name</code> option defines the <code>localStorage</code> key. In this case, the key is <code>cart-storage</code>.</p>
+<p>The <code>partialize</code> option is equally useful: <strong>only the <code>items</code> array is persisted</strong>. The store also has a delivery preference with a default of <code>standard</code>, but that setting isn&#39;t included in the saved data. It therefore returns to its default when the store is restored. That behaviour should be intentional, rather than an accidental side effect of which fields are persisted.</p>
+<p><img src="/assets/zustand/cart-localstorage.webp" alt="Chrome DevTools showing persisted cart-storage items in localStorage alongside the checkout page"></p>
+<p><em>Inspecting <code>cart-storage</code> in Chrome DevTools shows the serialised cart state, including the product and its quantity.</em></p>
+<p>The practical test is straightforward: add something to the cart, refresh the page and check that the selection is restored. Storage inspection confirms what was saved; testing after a refresh confirms that the application restores and displays it correctly.</p>
+<p>This approach is particularly convenient for guest shoppers. It <strong>doesn&#39;t</strong> sync carts across devices, browsers or cleared storage, and it isn&#39;t a replacement for a server-side cart when those features are required.</p>
+<h2 id="adding-products-without-losing-their-variants" class="scroll-mt-2">Adding products without losing their variants</h2>
+<p>Arcade parts aren&#39;t always one-size-fits-all. A product may come in several colours, and a custom bundle can contain a selection of different options. Treating every matching product ID as the same cart line could merge selections that a customer intended to keep separate.</p>
+<p>My <code>addItem</code> action checks for an existing matching entry before creating a new one. For ordinary products, it compares the product ID and colour. For bundles, it compares their selected option values:</p>
+<pre><code class="language-typescript">const existingItem = items.find((i) =&gt; {
+  if (i.id !== item.id) return false;
+
+  if (item.type === &quot;product&quot;) {
+    return i.colour === item.colour;
+  }
+
+  if (item.type === &quot;bundle&quot;) {
+    return (
+      JSON.stringify(i.option_values) ===
+      JSON.stringify(item.option_values)
+    );
+  }
+
+  return false;
+});
+
+if (existingItem) {
+  const updatedItems = items.map((i) =&gt;
+    i === existingItem
+      ? { ...i, quantity: i.quantity + item.quantity }
+      : i
+  );
+  set({ items: updatedItems });
+} else {
+  set({ items: [...items, item] });
+}
+</code></pre>
+<p><img src="/assets/zustand/product-add-to-cart.webp" alt="ArcadeStickLabs product detail page with quantity selection and add-to-basket button"></p>
+<p><em>The product page updates the same store that the cart page reads.</em></p>
+<p>This is a useful first implementation, but it has an important limitation. The current <code>removeItem</code> and <code>updateQuantity</code> methods identify entries using <strong>ID and colour</strong>, rather than the bundle&#39;s <code>option_values</code>. That can cause problems if the cart contains two configurations of the same bundle.</p>
+<p>I&#39;d move towards a <strong>single stable cart-line key</strong> used consistently for adding, updating and removing items. For bundles, the key would need to be built from a canonical representation of their selected options; relying on <code>JSON.stringify</code> alone assumes a consistent property order. I&#39;d also include the item type in the identity to avoid accidental matches between different item types.</p>
+<p>It&#39;s the sort of detail that becomes important as soon as a storefront supports more than simple products.</p>
+<h2 id="calculating-totals-and-the-free-shipping-threshold" class="scroll-mt-2">Calculating totals and the free-shipping threshold</h2>
+<p>The cart page reads the shared state and calculates the subtotal using the store&#39;s <code>getTotalPrice</code> helper:</p>
+<pre><code class="language-typescript">getTotalPrice: () =&gt;
+  get().items.reduce(
+    (total, item) =&gt; total + item.price * item.quantity,
+    0
+  ),
+</code></pre>
+<p>I use that subtotal to calculate how close a customer is to ArcadeStickLabs&#39; <strong>£45 free UK shipping threshold</strong>:</p>
+<pre><code class="language-typescript">const FREE_SHIPPING_THRESHOLD = 45;
+
+const subtotal = getTotalPrice();
+const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+const progress = Math.min(
+  (subtotal / FREE_SHIPPING_THRESHOLD) * 100,
+  100
+);
+</code></pre>
+<p>When the threshold is reached, the message changes to confirm that free shipping has been unlocked. Otherwise, the page displays the amount remaining and a progress bar. Because both values are derived from the cart, changing an item&#39;s quantity updates them without a separate request.</p>
+<p><img src="/assets/zustand/shopping-cart.webp" alt="ArcadeStickLabs shopping cart showing two products, subtotal and free shipping confirmation"></p>
+<p><em>The cart interface derives its displayed subtotal and free-shipping message from the current Zustand state.</em></p>
+<p>The same store also powers actions such as clearing the cart, removing an item and updating its quantity. The cart page remains mainly concerned with presentation and interaction, while the store owns the underlying state changes.</p>
+<h2 id="tracking-cart-interactions-with-ga4" class="scroll-mt-2">Tracking cart interactions with GA4</h2>
+<p>I also wanted to understand how shoppers interact with the cart, not just how many people reach checkout. The cart now sends GA4 ecommerce events through my existing <code>gaEvent()</code> helper whenever items are added, removed or their quantities change.</p>
+<p>A subtle issue with cart tracking is that a <strong>quantity change is not the same as the final quantity</strong>. If a customer changes an item from one to three, the action adds two units. If they go from three back to two, the action removes one. Sending the final quantity for both would overstate activity.</p>
+<p>I updated the store to calculate the difference and emit an event that represents the actual action:</p>
+<pre><code class="language-typescript">const delta = quantity - current.quantity;
+if (delta === 0) return;
+
+// Update the matching cart line.
+set({
+  items: get().items.map((i) =&gt;
+    i.id === id &amp;&amp; (i.colour || &quot;&quot;) === normalizedColour
+      ? { ...i, quantity }
+      : i
+  ),
+});
+
+trackCartChange(
+  delta &gt; 0 ? &quot;add_to_cart&quot; : &quot;remove_from_cart&quot;,
+  current,
+  Math.abs(delta)
+);
+</code></pre>
+<p><em>This excerpt follows the current quantity-update logic. The configured-bundle line identity still needs tightening separately.</em></p>
+<p>I use one helper to construct consistent ecommerce payloads for additions and removals:</p>
+<pre><code class="language-typescript">const trackCartChange = (
+  event: &quot;add_to_cart&quot; | &quot;remove_from_cart&quot;,
+  item: CartItem,
+  quantity: number,
+  article?: string | null
+) =&gt; {
+  if (quantity &lt;= 0) return;
+
+  gaEvent(event, {
+    currency: &quot;GBP&quot;,
+    value: Math.round(item.price * quantity * 100) / 100,
+    items: [{
+      item_id: String(item.id),
+      item_name: item.title,
+      item_variant:
+        item.type === &quot;product&quot;
+          ? item.colour || &quot;default&quot;
+          : &quot;bundle&quot;,
+      price: item.price,
+      quantity,
+      ...(article
+        ? { item_list_id: article, item_list_name: article }
+        : {}),
+    }],
+  });
+};
+</code></pre>
+<p>The <code>addItem</code> action calls this helper <strong>whether the product is being added for the first time or its existing cart quantity is increasing</strong>. Removing a line reports the quantity removed, and clearing the whole cart reports the removed items together in a <code>remove_from_cart</code> event.</p>
+<p>I also carry a <code>last_article</code> value from session storage into the add-to-cart event when it exists. This lets me associate an add-to-cart interaction with the content a shopper was viewing, although interpreting that attribution properly still depends on the wider analytics setup.</p>
+<p>At checkout, both desktop and mobile buttons use the same handler to send <code>begin_checkout</code> with the complete list of products, quantities and cart subtotal before navigating to <code>/checkout</code>.</p>
+<p>This is a code-level improvement to the event payloads, not a claim that every event has been verified in the live GA4 property. Checking the browser requests and GA4 DebugView is still important, especially when consent settings or analytics scripts can suppress events.</p>
+<h2 id="carrying-the-selection-into-checkout" class="scroll-mt-2">Carrying the selection into checkout</h2>
+<p>The cart persists while the customer navigates to the checkout page, where the selected items can be displayed in the order summary.</p>
+<p><img src="/assets/zustand/checkout-summary.webp" alt="ArcadeStickLabs checkout showing the billing form and order summary"></p>
+<p><em>The checkout displays the customer&#39;s selections; the Django backend separately validates the cart rather than trusting browser-stored values.</em></p>
+<h2 id="validating-the-cart-with-django-and-postgresql" class="scroll-mt-2">Validating the cart with Django and PostgreSQL</h2>
+<p>The browser-based cart is only one part of the architecture. <strong>ArcadeStickLabs also validates the cart on the backend using Django and PostgreSQL.</strong> That separation matters because <code>localStorage</code> is controlled by the customer, and a persisted price or product configuration can be edited or become outdated.</p>
+<p>Zustand stores details such as product IDs, prices, quantities and selected options so the frontend can immediately display the basket. But a displayed subtotal is <strong>not</strong> the same as a server-validated amount payable. At checkout, the cart is subject to backend validation, with the database-backed application acting as the trusted side of that boundary.</p>
+<p>The design principle is that product and configuration identifiers from the client are <em>requests</em>, not proof that an item is available or that its price is correct. A robust checkout validator should independently confirm applicable product and variant data, current prices, quantities, discounts and stock before accepting an order or calculating the payment amount.</p>
+<p>I haven&#39;t included a Django view or serializer here because this article focuses on the Zustand frontend, and the backend implementation isn&#39;t shown in these code examples. The important architectural point is that <strong>persistence improves the shopping experience; Django-side validation protects checkout integrity</strong>.</p>
+<h2 id="a-few-implementation-details-id-tighten-up" class="scroll-mt-2">A few implementation details I&#39;d tighten up</h2>
+<p>Building the cart was a practical exercise in choosing where state should live, but there are areas I&#39;d revisit rather than treat the implementation as finished.</p>
+<p><strong>Hydration in Next.js.</strong> Browser storage isn&#39;t available to the server when it renders the initial HTML. A persisted cart can therefore introduce a mismatch between the server&#39;s empty initial state and the client&#39;s restored items. A hydration-aware render — for example, waiting until persistence rehydration has completed before displaying storage-dependent cart content — is worth introducing and testing.</p>
+<p><strong>Cart-line consistency.</strong> As discussed above, bundle-aware identity needs to apply across every cart operation, not only <code>addItem</code>. React list keys should also distinguish differently coloured products and different bundle configurations.</p>
+<p><strong>Analytics verification.</strong> The cart event logic now distinguishes additions from removals and sends <code>begin_checkout</code> from either checkout button. The next step is verifying the data end to end in GA4 and ensuring item metadata stays consistent for configured bundles.</p>
+<p><strong>Backend validation as a separate responsibility.</strong> The Django/PostgreSQL backend already validates the cart. As the catalogue grows, it&#39;s important to keep those checks aligned with configurable bundles, price changes and other checkout rules; the frontend must not become the authority for order totals.</p>
+<p>These aren&#39;t reasons to avoid Zustand. They&#39;re reminders that <strong>state management, persistence, analytics and checkout integrity are different responsibilities</strong>, even when they all touch the shopping cart.</p>
+<h2 id="was-zustand-the-right-choice" class="scroll-mt-2">Was Zustand the right choice?</h2>
+<p>For this storefront, yes. The store is small enough to understand, actions are straightforward to call from different components, and <code>persist</code> handles the browser-storage piece without me writing a separate storage synchronisation layer.</p>
+<p>It was also useful to keep the cart implementation independent of the visual layout. I can change the product cards or cart page without having to redesign the way selections are stored.</p>
+<p>I wouldn&#39;t automatically use the same pattern for every ecommerce build. If I needed account-based carts, cross-device synchronisation or more complex server-side promotional rules, the Django backend would likely need to take on additional cart responsibilities. Zustand can still manage responsive frontend interactions, but it doesn&#39;t need to be the authority for checkout.</p>
+<p>The main lesson from this build is that <strong>the customer-facing cart and the validated checkout are two different concerns</strong>. Zustand keeps shopping responsive and persistent; the Django/PostgreSQL backend provides the validation boundary. Getting the identity of complex cart lines right remains an area to improve.</p>
+<p>If you&#39;re working on a custom Next.js storefront, Shopify integration or ecommerce feature that needs more than an off-the-shelf implementation, <a href="https://hamzamohammed.com/#contact">get in touch</a>. I&#39;m available for direct projects and agency development support.</p>
+
+            </div>
+          </div>
+
+          <!-- Article enquiry CTA -->
+
+          <div class="mt-10 section-shell rounded-2xl p-6 md:p-8">
+            <p
+              class="text-indigo-300 text-sm font-semibold uppercase tracking-wide mb-3"
+            >
+              Development support
+            </p>
+
+            <h2 class="text-2xl font-bold mb-3">
+              Have a similar technical challenge?
+            </h2>
+
+            <p class="text-gray-400 leading-relaxed mb-6">
+              Whether you need custom Shopify functionality,
+              a payment integration or additional capacity for
+              your agency, get in touch to discuss your requirements.
+            </p>
+
+            <a
+              href="/#contact"
+              class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 px-5 py-3 rounded-lg font-bold transition"
+            >
+              Discuss your project
+
+              <i
+                aria-hidden="true"
+                data-lucide="arrow-right"
+                class="w-5 h-5"
+              ></i>
+            </a>
+          </div>
+
+          <!-- Back to blog -->
+
+          <div class="mt-8">
+            <a
+              href="/blog/"
+              class="inline-flex items-center gap-2 text-indigo-300 hover:text-indigo-200 font-semibold"
+            >
+              <i
+                data-lucide="arrow-left"
+                class="w-4 h-4"
+                aria-hidden="true"
+              ></i>
+
+              Back to all articles
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main> <footer class="bg-gray-950/40 py-10 px-6 text-gray-400 border-t border-white/5">
+  <div
+    class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5"
+  >
+    <div>
+      <p class="text-white font-semibold">Hamza Mohammed</p>
+      <p class="text-sm mt-1">
+        Freelance Shopify &amp; ecommerce developer · London, UK
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-5 text-sm">
+      <a class="hover:text-white" href="/services/">Services</a
+      ><a class="hover:text-white" href="/#agency">Agency support</a
+      ><a class="hover:text-white" href="/blog/">Blog</a
+      ><a class="hover:text-white" href="/#contact">Contact</a>
+    </div>
+    <p class="text-sm">© 2026 Hamza Mohammed</p>
+  </div>
+</footer>
+ <script src="/js/site.js"></script>
+  </body>
+</html>
